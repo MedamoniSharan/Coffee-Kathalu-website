@@ -238,10 +238,24 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C6249]">
-          <p>
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#8C6249]">
+          <p className="text-center md:text-left">
             &copy; 2026. All Rights Reserved by <strong>Coffee Kathalu Cafe</strong>, Warangal.
           </p>
+
+          {/* Made by Staffarc Credit Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#241710] border border-[#3E2317] text-[#D9BEA7] shadow-sm">
+            <span className="text-[11px] text-[#9E8373]">Made by</span>
+            <Image
+              src="/staffarc-logo.avif"
+              alt="Staffarc Logo"
+              width={20}
+              height={20}
+              className="w-5 h-5 object-contain shrink-0"
+            />
+            <span className="font-bold tracking-wide text-white">Staffarc</span>
+          </div>
+
           <div className="flex items-center gap-4">
             <span>Every Cup Has A Story...</span>
             <button
