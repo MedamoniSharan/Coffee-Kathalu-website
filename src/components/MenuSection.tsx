@@ -15,12 +15,13 @@ export default function MenuSection() {
 
   const categories = [
     { id: 'all', label: 'All Items' },
+    { id: 'hot-tea', label: 'Hot Tea & Milk' },
+    { id: 'coffee', label: 'Coffee' },
     { id: 'herbal-tea', label: 'Herbal Teas' },
-    { id: 'tea-coffee', label: 'Tea & Coffee' },
-    { id: 'biryani', label: 'Biryani' },
-    { id: 'starters', label: 'Starters & Manchuria' },
-    { id: 'fried-rice-noodles', label: 'Fried Rice & Noodles' },
     { id: 'puffs-rolls', label: 'Puffs, Samosa & Rolls' },
+    { id: 'starters', label: 'Crispy Chicken & Manchuria' },
+    { id: 'fried-rice-noodles', label: 'Fried Rice & Noodles' },
+    { id: 'biryani', label: 'Biryani' },
     { id: 'sandwiches-maggi', label: 'Sandwiches & Maggi' },
     { id: 'snacks-panipuri', label: 'Pani Puri & Snacks' },
     { id: 'shakes-juices', label: 'Shakes & Juices' },

@@ -4,12 +4,12 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { ArrowRight, Coffee, Clock, Phone, Sparkles, Flame, CheckCircle2, MessageSquare, Store } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
-import { SPECIAL_OFFERS, CAFE_INFO } from '@/data/coffeeData';
+import { MENU_ITEMS, SPECIAL_OFFERS, CAFE_INFO } from '@/data/coffeeData';
 
 export default function HeroSection() {
   const { addToCart, setIsReservationOpen } = useCart();
   const [activeVisual, setActiveVisual] = useState<'ritual' | 'store'>('ritual');
-  const featuredOffer = SPECIAL_OFFERS[0]; // Filter Kaapi
+  const featuredOffer = MENU_ITEMS.find((m) => m.id === 'cof-1') || SPECIAL_OFFERS[1]; // Signature Coffee
 
   return (
     <section id="home" className="relative pt-24 sm:pt-32 pb-16 sm:pb-20 md:pt-40 md:pb-28 overflow-hidden">
@@ -196,10 +196,10 @@ export default function HeroSection() {
                     </div>
                     <div className="truncate">
                       <p className="text-[11px] sm:text-xs font-bold text-[#24130B] truncate">
-                        {activeVisual === 'ritual' ? 'Signature Kaapi & Brews' : 'Rangashaipet Sanctuary'}
+                        {activeVisual === 'ritual' ? 'Signature Filter Coffee' : 'Rangashaipet Sanctuary'}
                       </p>
                       <p className="text-[10px] sm:text-[11px] text-[#8C6249] font-medium truncate">
-                        {activeVisual === 'ritual' ? 'Artisan Roast • ₹40' : 'Warangal - 506005'}
+                        {activeVisual === 'ritual' ? `Fresh Brew • ₹${featuredOffer.price}` : 'Warangal - 506005'}
                       </p>
                     </div>
                   </div>

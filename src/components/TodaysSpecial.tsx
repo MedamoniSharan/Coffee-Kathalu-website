@@ -8,7 +8,7 @@ import { MENU_ITEMS } from '@/data/coffeeData';
 
 export default function TodaysSpecial() {
   const { addToCart } = useCart();
-  const specialItem = MENU_ITEMS.find((m) => m.id === 'bev-2') || MENU_ITEMS[0];
+  const specialItem = MENU_ITEMS.find((m) => m.id === 'cof-6') || MENU_ITEMS[0]; // Cappuccino ₹80
 
   // Countdown timer to closing time
   const [timeLeft, setTimeLeft] = useState({ hours: 4, minutes: 28, seconds: 45 });
@@ -62,7 +62,7 @@ export default function TodaysSpecial() {
               </h2>
 
               <p className="text-[#D9BEA7] text-sm sm:text-lg max-w-lg mb-6 sm:mb-8 leading-relaxed">
-                Experience our authentic Chikmagalur single-estate Filter Kaapi, brewed fresh with rich frothy crown. Pair it with crispy french fries or a piping hot grilled sandwich.
+                Experience our artisan double-shot Cappuccino crowned with velvety micro-foam, or classic Dum Chai &amp; Filter Coffee brewed fresh daily. Pair it with crispy puffs or our Chicken Dum Biryani.
               </p>
 
               {/* Countdown Timer */}
@@ -102,7 +102,7 @@ export default function TodaysSpecial() {
                     ₹{specialItem.price}
                   </span>
                   <span className="text-sm sm:text-base text-[#9E8373] line-through font-semibold">
-                    ₹60
+                    ₹120
                   </span>
                 </div>
 
