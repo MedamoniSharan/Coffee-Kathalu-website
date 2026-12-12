@@ -57,20 +57,20 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Main Headline with Serif + Italic Polish */}
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-[66px] font-black tracking-tight text-[#24130B] leading-[1.08] sm:leading-[1.06] mb-3 sm:mb-4">
+            {/* Main Headline with Refined Editorial Typography */}
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[62px] font-bold tracking-[-0.02em] text-[#24130B] leading-[1.08] mb-3 sm:mb-4">
               Every Cup Has <br />
-              <span className="text-[#C27A45] italic font-serif">A Story To Tell...</span>
+              <span className="text-[#C27A45] italic font-semibold">A Story To Tell...</span>
             </h1>
 
             {/* Telugu Subtitle */}
-            <p className="font-serif text-xl sm:text-3xl font-bold text-[#8C6249] mb-4 sm:mb-5 tracking-wide">
+            <p className="font-telugu text-xl sm:text-2xl font-semibold text-[#8C6249] mb-4 sm:mb-5 tracking-normal">
               ప్రతి కప్పుది ఓ కథే...
             </p>
 
             {/* Description */}
-            <p className="text-sm sm:text-lg text-[#5D463B] max-w-xl leading-relaxed mb-5 sm:mb-6 font-normal">
-              Step into <strong>Coffee Kathalu Cafe</strong> in Warangal. Experience authentic Chikmagalur filter kaapi, slow-dum chai, thick milkshakes, fresh mojitos, crispy burgers, and royal handi biryani.
+            <p className="text-sm sm:text-base text-[#5D463B] max-w-xl leading-relaxed mb-5 sm:mb-6 font-normal">
+              Step into <strong className="font-semibold text-[#24130B]">Coffee Kathalu Café</strong> in Rangashaipet, Warangal. Enjoy freshly brewed Filter Coffee, slow-dum Chai, signature Amog &amp; floral Herbal Teas, crispy puffs, Chinese starters, and handi Dum Biryani.
             </p>
 
             {/* Services Filter Chips */}
@@ -125,16 +125,16 @@ export default function HeroSection() {
             {/* Proof Metric Tiles */}
             <div className="pt-5 sm:pt-6 border-t border-[#E8D8C8] w-full grid grid-cols-3 gap-2 sm:gap-4">
               <div className="glass-panel p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-center sm:text-left">
-                <p className="font-serif text-lg sm:text-2xl font-black text-[#24130B]">4.9 ★</p>
-                <p className="text-[10px] sm:text-[11px] text-[#7A6153] font-semibold leading-tight">Warangal&apos;s Favorite</p>
+                <p className="font-sans text-lg sm:text-2xl font-extrabold tabular-nums text-[#24130B]">4.9 ★</p>
+                <p className="text-[11px] text-[#7A6153] font-medium leading-tight mt-0.5">Warangal&apos;s Favorite</p>
               </div>
               <div className="glass-panel p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-center sm:text-left">
-                <p className="font-serif text-lg sm:text-2xl font-black text-[#24130B]">7 Services</p>
-                <p className="text-[10px] sm:text-[11px] text-[#7A6153] font-semibold leading-tight">Chai to Dum Biryani</p>
+                <p className="font-sans text-lg sm:text-2xl font-extrabold tabular-nums text-[#24130B]">70+ Items</p>
+                <p className="text-[11px] text-[#7A6153] font-medium leading-tight mt-0.5">Chai to Dum Biryani</p>
               </div>
               <div className="glass-panel p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl text-center sm:text-left">
-                <p className="font-serif text-lg sm:text-2xl font-black text-[#24130B]">7am – 10pm</p>
-                <p className="text-[10px] sm:text-[11px] text-[#7A6153] font-semibold leading-tight">Open All 7 Days</p>
+                <p className="font-sans text-base sm:text-xl font-extrabold tabular-nums text-[#24130B]">7 AM – 10 PM</p>
+                <p className="text-[11px] text-[#7A6153] font-medium leading-tight mt-0.5">Open All 7 Days</p>
               </div>
             </div>
           </div>

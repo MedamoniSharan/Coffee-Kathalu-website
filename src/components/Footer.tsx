@@ -41,18 +41,18 @@ export default function Footer() {
             </Link>
 
             <p className="text-xs text-[#D9BEA7] leading-relaxed max-w-sm mb-3">
-              <strong className="text-white uppercase">{CAFE_INFO.tagline}</strong><br />
-              <span className="text-[#A76B43]">{CAFE_INFO.teluguTagline}</span>
+              <strong className="text-white uppercase tracking-wide">{CAFE_INFO.tagline}</strong><br />
+              <span className="font-telugu text-[#E5A967] text-sm">{CAFE_INFO.teluguTagline}</span>
             </p>
 
             <p className="text-xs text-[#9E8373] leading-relaxed max-w-sm mb-4">
-              A sensory coffee & dining ritual for every mood. South Indian filter kaapi, dum chai, snacks, milkshakes, fresh juices, burgers, and dum biryani.
+              Every cup has a story. Authentic Dum Chai, Filter Coffee, Amog &amp; Herbal Flower Teas, crispy snacks, starters, milkshakes, and handi Dum Biryani.
             </p>
 
             {/* Franchise inquiry pill */}
             <div className="mb-5 bg-[#2C1810] px-3.5 py-1.5 rounded-xl border border-[#543323] text-xs">
-              <span className="text-[#D89255] font-bold">FOR FRANCHISE: </span>
-              <a href={`tel:${CAFE_INFO.franchisePhone}`} className="text-white font-mono font-bold hover:underline">
+              <span className="text-[#D89255] font-bold">For Franchise: </span>
+              <a href={`tel:${CAFE_INFO.franchisePhone}`} className="text-white font-semibold tabular-nums hover:underline">
                 {CAFE_INFO.franchisePhone}
               </a>
             </div>
@@ -62,10 +62,10 @@ export default function Footer() {
               href={CAFE_INFO.social.instagram}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2C1810] text-[#EEDBCA] text-xs font-bold mb-5 hover:bg-[#C27A45] hover:text-white transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2C1810] text-[#EEDBCA] text-xs font-semibold mb-5 hover:bg-[#C27A45] hover:text-white transition-colors"
             >
               <span>Instagram:</span>
-              <span className="text-[#D89255] hover:underline font-mono">{CAFE_INFO.social.instagramTag}</span>
+              <span className="text-[#D89255] hover:underline">{CAFE_INFO.social.instagramTag}</span>
             </a>
 
             {/* Social Icons */}

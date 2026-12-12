@@ -41,11 +41,11 @@ export default function SpecialOffers() {
             <Sparkles className="w-3.5 h-3.5 text-[#C27A45]" />
             Signature Daily Specials
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-[#24130B] tracking-tight uppercase mb-4">
-            Enjoy The New Sale Offers
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#24130B] tracking-[-0.02em] leading-tight mb-4">
+            Signature Daily Specials
           </h2>
           <p className="text-sm sm:text-base text-[#6E5548] leading-relaxed">
-            Handcrafted South Indian filter kaapi, slow-dum chai, thick chocolate shakes, and special handi dum biryani with exclusive daily savings.
+            Handcrafted Kadak Chai, Signature Amog Tea, crispy Chicken Popcorn, and authentic Chicken Dum Biryani prepared fresh every day.
           </p>
         </div>
 
@@ -106,11 +106,11 @@ export default function SpecialOffers() {
                   <div className="pt-3 border-t border-[#E8D8C8]/60 flex items-center justify-between">
                     <div>
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-serif text-2xl font-black text-[#24130B]">
+                        <span className="font-sans text-2xl font-extrabold tabular-nums text-[#24130B]">
                           ₹{item.price}
                         </span>
                         {item.originalPrice && (
-                          <span className="text-xs text-[#9E8373] line-through font-medium">
+                          <span className="text-xs text-[#9E8373] line-through font-medium tabular-nums">
                             ₹{item.originalPrice}
                           </span>
                         )}

@@ -67,11 +67,11 @@ export default function MenuSection() {
             <Sparkles className="w-3.5 h-3.5 text-[#C27A45]" />
             Official Cafe Menu
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-[#24130B] tracking-tight uppercase mb-4">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#24130B] tracking-[-0.02em] leading-tight mb-4">
             Our Menu &amp; Specials
           </h2>
           <p className="text-sm sm:text-base text-[#6E5548] leading-relaxed">
-            Herbal Flower Teas, Filter Kaapi, Handi Dum Biryani, Chicken Starters, Puffs, Rolls, Maggi, Fresh Pani Puri, and Thick Shakes.
+            Hot Tea &amp; Milk, Filter Coffee, Amog &amp; Herbal Flower Teas, Puffs, Starters, Fried Rice, Handi Dum Biryani, Pani Puri, and Thick Shakes.
           </p>
         </div>
 
@@ -202,7 +202,7 @@ export default function MenuSection() {
                                     : 'bg-[#F5ECE1] text-[#4A2818] hover:bg-[#EBDCCB]'
                                 }`}
                               >
-                                {opt.label} <span className="opacity-90 font-mono">₹{opt.price}</span>
+                                {opt.label} <span className="opacity-90 tabular-nums">₹{opt.price}</span>
                               </button>
                             );
                           })}
@@ -229,7 +229,7 @@ export default function MenuSection() {
                       <span className="text-[11px] text-[#8C6249] block">
                         {currentOption ? currentOption.label : 'Price'}
                       </span>
-                      <span className="font-serif text-xl font-black text-[#24130B]">
+                      <span className="font-sans text-xl font-extrabold tabular-nums text-[#24130B]">
                         ₹{currentPrice}
                       </span>
                     </div>

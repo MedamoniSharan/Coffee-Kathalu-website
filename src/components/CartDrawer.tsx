@@ -155,7 +155,7 @@ export default function CartDrawer() {
                 Your tray is currently empty
               </p>
               <p className="text-xs text-[#7A6153] max-w-xs mb-6">
-                Discover our signature Filter Kaapi, Dum Chai, KitKat Thick Shakes, and Peri-Peri burgers.
+                Discover our signature Dum Tea, Amog Tea, Filter Coffee, Chicken Dum Biryani, and crispy snacks.
               </p>
               <button
                 onClick={() => setIsCartOpen(false)}
@@ -243,7 +243,7 @@ export default function CartDrawer() {
                     <Tag className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#8C6249]" />
                     <input
                       type="text"
-                      placeholder="Try COFFEE10 or MOOD30"
+                      placeholder="Try COFFEE10 or KATHALU30"
                       value={inputCoupon}
                       onChange={(e) => setInputCoupon(e.target.value)}
                       className="w-full pl-8 pr-3 py-2 bg-white rounded-xl text-xs text-[#2C1810] border border-[#E8D6C4] focus:outline-none focus:ring-1 focus:ring-[#C27A45]"
@@ -282,10 +282,10 @@ export default function CartDrawer() {
                 </div>
 
                 <div className="flex justify-between items-baseline pt-1">
-                  <span className="font-serif text-base font-bold text-[#2C1810]">
+                  <span className="font-sans text-base font-bold text-[#2C1810]">
                     Total
                   </span>
-                  <span className="font-serif text-2xl font-black text-[#2C1810]">
+                  <span className="font-sans text-2xl font-extrabold tabular-nums text-[#2C1810]">
                     ₹{(total * 1.05).toFixed(0)}
                   </span>
                 </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
+import { Playfair_Display, Plus_Jakarta_Sans, Noto_Sans_Telugu } from 'next/font/google';
 import './globals.css';
 import { CartProvider } from '@/context/CartContext';
 
@@ -12,13 +12,23 @@ export const viewport: Viewport = {
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
-  variable: '--font-serif',
+  weight: ['500', '600', '700', '800'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
   display: 'swap',
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  variable: '--font-sans',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const notoTelugu = Noto_Sans_Telugu({
+  subsets: ['telugu'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-telugu',
   display: 'swap',
 });
 
@@ -47,8 +57,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${jakarta.variable} scroll-smooth`}>
-      <body className="font-sans antialiased bg-[#FBF7F2] text-[#2C1810] selection:bg-[#D89255] selection:text-white min-h-screen flex flex-col">
+    <html lang="en" className={`${playfair.variable} ${jakarta.variable} ${notoTelugu.variable} scroll-smooth`}>
+      <body className="font-sans antialiased bg-[#FAF6F0] text-[#24130B] selection:bg-[#D89255] selection:text-white min-h-screen flex flex-col">
         <CartProvider>
           {children}
         </CartProvider>

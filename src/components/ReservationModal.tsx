@@ -124,7 +124,7 @@ export default function ReservationModal() {
                   <input
                     type="text"
                     required
-                    placeholder="E.g. Maria Vance"
+                    placeholder="E.g. Ananya Rao"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E8D6C4] text-xs text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#C27A45]"
@@ -137,7 +137,7 @@ export default function ReservationModal() {
                   <input
                     type="text"
                     required
-                    placeholder="+1 (555) 000-0000"
+                    placeholder="+91 90148 91413"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E8D6C4] text-xs text-[#2C1810] focus:outline-none focus:ring-2 focus:ring-[#C27A45]"

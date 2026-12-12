@@ -130,13 +130,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       setDiscountPercent(0.1);
       showToast('10% discount promo applied!');
       return true;
-    } else if (clean === 'MOOD30') {
-      setPromoCode('MOOD30 (30% OFF)');
+    } else if (clean === 'KATHALU30' || clean === 'MOOD30') {
+      setPromoCode(`${clean} (30% OFF)`);
       setDiscountPercent(0.3);
       showToast('30% VIP promo applied!');
       return true;
     } else {
-      showToast('Invalid coupon code. Try COFFEE10 or MOOD30');
+      showToast('Invalid coupon code. Try COFFEE10 or KATHALU30');
       return false;
     }
   };

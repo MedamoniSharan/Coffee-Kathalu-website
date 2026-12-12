@@ -47,11 +47,11 @@ export default function ContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header Matching Mockup */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-[#2C1810] tracking-tight uppercase mb-4">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#2C1810] tracking-[-0.02em] leading-tight mb-4">
             Contact Us
           </h2>
           <p className="text-sm sm:text-base text-[#6E5548] leading-relaxed">
-            Drop by for a comforting cup, call us for quick takeaways, or send us a message below. We look forward to seeing you at Coffee Kathalu!
+            Drop by for a comforting cup, call us for quick takeaways, or send us a message below. We look forward to welcoming you at Coffee Kathalu!
           </p>
         </div>
 

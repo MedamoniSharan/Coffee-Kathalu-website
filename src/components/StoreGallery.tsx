@@ -17,7 +17,7 @@ export default function StoreGallery() {
             <Camera className="w-3.5 h-3.5 text-[#C27A45]" />
             Visual Diary
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-[#2C1810] tracking-tight uppercase mb-4">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#2C1810] tracking-[-0.02em] leading-tight mb-4">
             Store Gallery
           </h2>
           <p className="text-sm sm:text-base text-[#6E5548] leading-relaxed">

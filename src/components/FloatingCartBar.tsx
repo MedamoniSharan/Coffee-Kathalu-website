@@ -44,7 +44,7 @@ export default function FloatingCartBar() {
               <span className="text-xs font-bold text-[#FAF6F0]">Your Tray</span>
               <span className="text-[10px] text-[#D89255] font-semibold">({totalItems} items)</span>
             </div>
-            <p className="font-serif text-sm font-black text-[#FAF6F0] leading-none mt-0.5">
+            <p className="font-sans text-sm font-extrabold tabular-nums text-[#FAF6F0] leading-none mt-0.5">
               ₹{(total * 1.05).toFixed(0)} <span className="text-[9px] text-white/50 font-normal">incl. tax</span>
             </p>
           </div>

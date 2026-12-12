@@ -44,7 +44,7 @@ export default function AboutSection() {
             <div className="absolute bottom-2.5 right-2.5 sm:-bottom-6 sm:right-6 bg-[#2C1810]/95 backdrop-blur-md text-[#EEDBCA] px-3.5 sm:px-5 py-2 sm:py-3.5 rounded-xl sm:rounded-2xl shadow-xl border border-[#D9BEA7]/30 flex items-center gap-2.5 sm:gap-3">
               <Award className="w-5 h-5 sm:w-6 sm:h-6 text-[#D89255] shrink-0" />
               <div>
-                <p className="font-serif text-sm sm:text-lg font-bold text-white leading-tight">7 AM – 10 PM</p>
+                <p className="font-sans text-sm sm:text-base font-extrabold tabular-nums text-white leading-tight">7 AM – 10 PM</p>
                 <p className="text-[10px] sm:text-[11px] text-[#A76B43]">Open Every Single Day</p>
               </div>
             </div>
@@ -57,16 +57,16 @@ export default function AboutSection() {
               Our Story & Heritage
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-[#2C1810] tracking-tight uppercase mb-5">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#2C1810] tracking-[-0.02em] leading-tight mb-5">
               About Coffee Kathalu
             </h2>
 
             <p className="text-base text-[#5D463B] leading-relaxed mb-4 font-normal">
-              Located at <strong>Rangashaipet, Warangal</strong>, <strong>Coffee Kathalu</strong> is born from the belief that life’s finest moments happen when people come together over a steaming beverage. In Telugu, <em>&quot;Kathalu&quot;</em> translates to <em>stories</em> — and our cafe is a welcoming space where laughter, friendships, and conversations spark naturally.
+              Located at <strong className="font-semibold text-[#2C1810]">Rangashaipet, Warangal</strong>, <strong className="font-semibold text-[#2C1810]">Coffee Kathalu</strong> is born from the belief that life’s finest moments happen when people come together over a steaming beverage. In Telugu, <em>&quot;Kathalu&quot;</em> translates to <em>stories</em> — and our café is a welcoming space where laughter, friendships, and conversations spark naturally.
             </p>
 
             <p className="text-sm text-[#7A6153] leading-relaxed mb-6">
-              Whether you are stopping by at 7 AM for a kickstart with our signature South Indian Filter Kaapi and authentic Dum Chai, or dropping in with friends for crispy Burgers, Peri-Peri Fries, thick KitKat Shakes, and chilled Fruit Mojitos, our team prepares every item with quality ingredients and genuine warmth.
+              Whether you drop by at 7 AM for freshly brewed Filter Coffee and slow-dum Chai, explore our Amog, Amora, and floral Herbal Teas, or gather with friends for crispy Puffs, Chicken Starters, Handi Dum Biryani, and Thick Shakes, every dish is prepared fresh with genuine warmth.
             </p>
 
             {/* Quick Details Box */}

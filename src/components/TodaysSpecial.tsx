@@ -57,7 +57,7 @@ export default function TodaysSpecial() {
               </div>
 
               {/* Title Matching Mockup: "Coffee Time" */}
-              <h2 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black text-[#F5EBE1] tracking-tight leading-[1.05] mb-3 sm:mb-4">
+              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-[#F5EBE1] tracking-[-0.02em] leading-[1.06] mb-3 sm:mb-4">
                 Coffee Time
               </h2>
 
@@ -98,10 +98,10 @@ export default function TodaysSpecial() {
               {/* Order Special Button & Price */}
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 sm:gap-5 w-full sm:w-auto">
                 <div className="flex items-baseline gap-2">
-                  <span className="font-serif text-3xl sm:text-4xl font-black text-[#F5EBE1]">
+                  <span className="font-sans text-3xl sm:text-4xl font-extrabold tabular-nums text-[#F5EBE1]">
                     ₹{specialItem.price}
                   </span>
-                  <span className="text-sm sm:text-base text-[#9E8373] line-through font-semibold">
+                  <span className="text-sm sm:text-base text-[#9E8373] line-through font-semibold tabular-nums">
                     ₹120
                   </span>
                 </div>

@@ -15,11 +15,11 @@ export default function TestimonialsSection() {
             <MessageSquareQuote className="w-3.5 h-3.5 text-[#C27A45]" />
             Community Love
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-black text-[#2C1810] tracking-tight uppercase mb-4">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#2C1810] tracking-[-0.02em] leading-tight mb-4">
             What Our Customers Say
           </h2>
           <p className="text-sm sm:text-base text-[#6E5548] leading-relaxed">
-            From daily morning commuters to remote work creatives and espresso aficionados, here is why our community considers Coffee MOOD their second home.
+            From morning chai regulars to late-evening biryani lovers and college friends, here is why Warangal considers Coffee Kathalu their favorite hangout.
           </p>
         </div>
 

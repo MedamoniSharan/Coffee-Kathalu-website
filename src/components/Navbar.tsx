@@ -55,8 +55,8 @@ export default function Navbar({ onOpenFranchise }: NavbarProps) {
               className="text-[#FAF6F0] hover:text-[#E5A967] transition-colors flex items-center gap-1 cursor-pointer text-[9px] sm:text-xs bg-[#24130B] px-2 sm:px-2.5 py-0.5 rounded-full border border-[#4A2818]"
             >
               <Building2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#D89255]" />
-              <span className="text-[#D89255] font-bold hidden xs:inline">FRANCHISE:</span>
-              <span className="font-mono font-bold">{CAFE_INFO.franchisePhone}</span>
+              <span className="text-[#D89255] font-semibold hidden xs:inline">Franchise:</span>
+              <span className="font-semibold tabular-nums">{CAFE_INFO.franchisePhone}</span>
             </button>
           </div>
         </div>
@@ -85,22 +85,22 @@ export default function Navbar({ onOpenFranchise }: NavbarProps) {
               </div>
 
               <div className="hidden sm:flex flex-col">
-                <span className="font-serif text-lg font-black tracking-tight text-[#24130B] leading-none group-hover:text-[#C27A45] transition-colors">
+                <span className="font-serif text-lg font-bold tracking-tight text-[#24130B] leading-none group-hover:text-[#C27A45] transition-colors">
                   {CAFE_INFO.name}
                 </span>
-                <span className="text-[9px] uppercase tracking-widest text-[#8C6249] font-bold mt-0.5">
-                  WARANGAL • RANGASHAIPET
+                <span className="text-[10px] uppercase tracking-[0.14em] text-[#8C6249] font-semibold mt-0.5">
+                  Warangal • Rangashaipet
                 </span>
               </div>
             </Link>
 
             {/* Desktop Nav Links */}
-            <nav className="hidden lg:flex items-center gap-6">
+            <nav className="hidden lg:flex items-center gap-7">
               {navLinks.map((link) => (
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-xs uppercase tracking-wider font-bold text-[#4A2818] hover:text-[#C27A45] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#C27A45] hover:after:w-full after:transition-all after:duration-200"
+                  className="text-[13px] font-semibold tracking-wide text-[#4A2818] hover:text-[#C27A45] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#C27A45] hover:after:w-full after:transition-all after:duration-200"
                 >
                   {link.name}
                 </a>
