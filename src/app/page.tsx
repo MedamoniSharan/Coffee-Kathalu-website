@@ -22,7 +22,7 @@ export default function Home() {
   const [isFranchiseOpen, setIsFranchiseOpen] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF6F0]">
+    <div className="min-h-screen flex flex-col bg-[#09090B] text-[#F9FAFB]">
       {/* Navigation Bar with Franchise Trigger */}
       <Navbar
         onOpenFranchise={() => setIsFranchiseOpen(true)}

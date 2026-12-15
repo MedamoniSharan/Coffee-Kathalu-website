@@ -8,28 +8,27 @@
 
 @layer base {
   :root {
-    --cafe-bg: #FAF6F0;
-    --cafe-cream: #F5ECE1;
-    --cafe-beige: #EBDCCB;
-    --cafe-tan: #D9BEA7;
-    --cafe-caramel: #C27A45;
-    --cafe-amber: #D89255;
-    --cafe-gold: #E5A967;
-    --cafe-brown: #4A2818;
-    --cafe-espresso: #24130B;
-    --cafe-dark: #120905;
-    --cafe-border: #E8D8C8;
+    --cafe-bg: #09090B;
+    --cafe-surface: #121316;
+    --cafe-card: #181A20;
+    --cafe-elevated: #22252D;
+    --cafe-yellow: #FACC15;
+    --cafe-yellow-deep: #EAB308;
+    --cafe-gold: #FDE047;
+    --cafe-text: #F9FAFB;
+    --cafe-muted: #9CA3AF;
+    --cafe-border: #2A2D36;
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--cafe-bg);
-    color: var(--cafe-espresso);
+    color: var(--cafe-text);
   }
 
   body {
     background-color: var(--cafe-bg);
-    color: var(--cafe-espresso);
+    color: var(--cafe-text);
     overflow-x: hidden;
   }
 
@@ -38,38 +37,38 @@
     width: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #F5ECE1;
+    background: #121316;
   }
   ::-webkit-scrollbar-thumb {
-    background: #C27A45;
+    background: #EAB308;
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #4A2818;
+    background: #FACC15;
   }
 }
 
-/* Modern Glassmorphism & Shadow Utilities */
+/* Modern Dark Glassmorphism & Shadow Utilities */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(232, 216, 200, 0.7);
+  background: rgba(20, 22, 28, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .glass-panel-dark {
-  background: rgba(26, 15, 10, 0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(216, 146, 85, 0.2);
+  background: rgba(12, 13, 16, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(250, 204, 21, 0.22);
 }
 
 .shadow-cafe {
-  box-shadow: 0 10px 30px -10px rgba(74, 40, 24, 0.08), 0 4px 12px -4px rgba(74, 40, 24, 0.04);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
 .shadow-cafe-hover {
-  box-shadow: 0 20px 40px -12px rgba(74, 40, 24, 0.16), 0 8px 16px -6px rgba(74, 40, 24, 0.06);
+  box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.85), 0 0 24px -6px rgba(250, 204, 21, 0.18);
 }
 
 /* Floating animation */

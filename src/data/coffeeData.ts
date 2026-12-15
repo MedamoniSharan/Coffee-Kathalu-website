@@ -55,8 +55,9 @@ export const CAFE_INFO = {
   logoEnglish: '/logo-english.png',
   logoTelugu: '/logo-telugu.png',
   logoBrand: '/logo-brand.png',
-  storefrontImage: '/coffee-kathalu-storefront.jpg',
+  storefrontImage: '/store-original.jpg',
   storeRealSignboard: '/store-signboard-clean.jpg',
+  storeModernRender: '/coffee-kathalu-storefront.jpg',
   address: {
     doorNo: '19-6-288/1',
     area: 'Rangashaipet',
@@ -1377,9 +1378,9 @@ export const MENU_ITEMS: MenuItem[] = [
 export const GALLERY_IMAGES = [
   {
     id: 'gal-store-1',
-    title: 'Coffee Kathalu Architectural Storefront',
-    category: 'Storefront',
-    url: '/coffee-kathalu-storefront.jpg',
+    title: 'Coffee Kathalu Original Store — Rangashaipet',
+    category: 'Original Store',
+    url: '/store-original.jpg',
   },
   {
     id: 'gal-store-2',

@@ -7,7 +7,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#120905',
+  themeColor: '#09090B',
 };
 
 const playfair = Playfair_Display({
@@ -58,7 +58,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${playfair.variable} ${jakarta.variable} ${notoTelugu.variable} scroll-smooth`}>
-      <body className="font-sans antialiased bg-[#FAF6F0] text-[#24130B] selection:bg-[#D89255] selection:text-white min-h-screen flex flex-col">
+      <body className="font-sans antialiased bg-[#09090B] text-[#F9FAFB] selection:bg-[#FACC15] selection:text-[#09090B] min-h-screen flex flex-col">
         <CartProvider>
           {children}
         </CartProvider>

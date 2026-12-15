@@ -1,12 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
-import { X } from 'lucide-react';
+import React from 'react';
 import { CAFE_INFO } from '@/data/coffeeData';
 import { useCart } from '@/context/CartContext';
 
 export default function WhatsAppButton() {
-  const [showTooltip, setShowTooltip] = useState(true);
   const { totalItems } = useCart();
 
   const defaultMessage = encodeURIComponent(
@@ -16,25 +14,16 @@ export default function WhatsAppButton() {
 
   return (
     <div
-      className={`fixed ${
-        totalItems > 0 ? 'bottom-24 sm:bottom-6' : 'bottom-6'
+      className={`group fixed ${
+        totalItems > 0 ? 'bottom-24 sm:bottom-6' : 'bottom-4 sm:bottom-6'
       } right-4 sm:right-6 z-40 flex flex-col items-end transition-all duration-300`}
     >
-      {/* Floating Tooltip Bubble */}
-      {showTooltip && (
-        <div className="mb-2 bg-white text-[#24130B] px-3.5 py-2 rounded-2xl shadow-xl border border-[#E8D8C8] text-xs flex items-center gap-2 animate-fadeIn max-w-[210px]">
-          <span className="font-semibold leading-tight">
-            Order or chat on <strong className="text-emerald-700">WhatsApp</strong>!
-          </span>
-          <button
-            onClick={() => setShowTooltip(false)}
-            className="text-gray-400 hover:text-gray-600 p-0.5"
-            aria-label="Dismiss tooltip"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      )}
+      {/* Desktop-only hover tooltip so mobile copy/buttons are never overlapped */}
+      <div className="hidden sm:group-hover:flex mb-2 bg-[#181A20] text-[#F9FAFB] px-3.5 py-2 rounded-2xl shadow-xl border border-[#FACC15]/30 text-xs items-center gap-2">
+        <span className="font-semibold leading-tight">
+          Order or chat on <strong className="text-emerald-400">WhatsApp</strong>!
+        </span>
+      </div>
 
       {/* Floating WhatsApp Action Pill */}
       <a
@@ -42,10 +31,10 @@ export default function WhatsAppButton() {
         target="_blank"
         rel="noreferrer"
         aria-label="Chat on WhatsApp"
-        className="group relative flex items-center gap-2.5 bg-emerald-600 hover:bg-emerald-700 text-white pl-3.5 pr-4 py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-white/80"
+        className="group relative flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95 border border-white/25"
       >
         {/* Radar ping ring */}
-        <span className="absolute -inset-1 rounded-full bg-emerald-500 opacity-30 group-hover:opacity-60 animate-ping -z-10 pointer-events-none" />
+        <span className="absolute -inset-1 rounded-full bg-emerald-500 opacity-25 group-hover:opacity-50 animate-ping -z-10 pointer-events-none" />
 
         {/* WhatsApp Icon */}
         <div className="w-5 h-5 flex items-center justify-center">
@@ -54,7 +43,7 @@ export default function WhatsAppButton() {
           </svg>
         </div>
 
-        <span className="font-bold text-xs tracking-wide">WhatsApp</span>
+        <span className="font-bold text-xs tracking-wide hidden sm:inline">WhatsApp</span>
       </a>
     </div>
   );

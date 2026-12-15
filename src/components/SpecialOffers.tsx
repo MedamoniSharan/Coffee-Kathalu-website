@@ -20,7 +20,7 @@ export default function SpecialOffers() {
         particleCount: 45,
         spread: 65,
         origin: { x, y },
-        colors: ['#4A2818', '#C27A45', '#EBDCCB', '#E5A967'],
+        colors: ['#FACC15', '#EAB308', '#FFFFFF', '#27272A'],
       });
     } catch {
       // ignore
@@ -30,26 +30,26 @@ export default function SpecialOffers() {
   };
 
   return (
-    <section id="offers" className="py-24 bg-[#F5ECE1]/60 relative overflow-hidden">
-      {/* Decorative Warm Ambient Glow */}
-      <div className="absolute top-1/2 left-10 w-72 h-72 bg-amber-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
+    <section id="offers" className="py-20 sm:py-24 bg-[#111216] relative overflow-hidden border-t border-[#22252D]">
+      {/* Decorative Subtle Yellow Ambient Glow */}
+      <div className="absolute top-1/2 left-10 w-72 h-72 bg-[#FACC15]/8 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#EBDCCB] text-[#4A2818] text-xs font-bold uppercase tracking-wider mb-3.5 shadow-sm">
-            <Sparkles className="w-3.5 h-3.5 text-[#C27A45]" />
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1E2028] border border-[#FACC15]/30 text-[#FACC15] text-xs font-bold uppercase tracking-wider mb-3.5 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5 text-[#FACC15]" />
             Signature Daily Specials
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#24130B] tracking-[-0.02em] leading-tight mb-4">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-[44px] font-bold text-[#F9FAFB] tracking-[-0.02em] leading-tight mb-4">
             Signature Daily Specials
           </h2>
-          <p className="text-sm sm:text-base text-[#6E5548] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#9CA3AF] leading-relaxed">
             Handcrafted Kadak Chai, Signature Amog Tea, crispy Chicken Popcorn, and authentic Chicken Dum Biryani prepared fresh every day.
           </p>
         </div>
 
-        {/* Offers Grid: Sleek Glass Modern Cards */}
+        {/* Offers Grid: Sleek Charcoal & Gold Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {SPECIAL_OFFERS.slice(0, 4).map((item) => {
             const inCart = cart.some((c) => c.item.id === item.id);
@@ -57,10 +57,10 @@ export default function SpecialOffers() {
             return (
               <div
                 key={item.id}
-                className="bg-white rounded-3xl overflow-hidden border border-[#E8D8C8] shadow-cafe hover:shadow-cafe-hover transition-all duration-300 flex flex-col group hover:-translate-y-1.5"
+                className="bg-[#181A20] rounded-3xl overflow-hidden border border-[#2A2D36] hover:border-[#FACC15]/50 shadow-cafe hover:shadow-cafe-hover transition-all duration-300 flex flex-col group hover:-translate-y-1.5"
               >
                 {/* Image Showcase */}
-                <div className="relative w-full aspect-[4/3] bg-[#EBDCCB]/30 overflow-hidden">
+                <div className="relative w-full aspect-[4/3] bg-[#0F1014] overflow-hidden">
                   <Image
                     src={item.image}
                     alt={item.name}
@@ -68,10 +68,10 @@ export default function SpecialOffers() {
                     className="object-cover group-hover:scale-108 transition-transform duration-600"
                   />
                   {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
 
-                  {/* Discount Badge */}
-                  <div className="absolute top-3 right-3 bg-[#C27A45] text-white text-[11px] font-black px-3 py-1 rounded-full shadow-md tracking-wider">
+                  {/* Golden Yellow Discount Badge */}
+                  <div className="absolute top-3 right-3 bg-[#FACC15] text-[#09090B] text-[10px] font-black px-3 py-1 rounded-full shadow-md tracking-wider uppercase">
                     {item.discountBadge}
                   </div>
                 </div>
@@ -79,22 +79,22 @@ export default function SpecialOffers() {
                 {/* Card Content */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#A76B43] block mb-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FACC15] block mb-1">
                       {item.categoryLabel}
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-[#24130B] mb-2 group-hover:text-[#C27A45] transition-colors line-clamp-1">
+                    <h3 className="font-serif text-lg font-bold text-[#F9FAFB] mb-2 group-hover:text-[#FACC15] transition-colors line-clamp-1">
                       {item.name}
                     </h3>
-                    <p className="text-xs text-[#7A6153] line-clamp-2 mb-4 leading-relaxed font-normal">
+                    <p className="text-xs text-[#9CA3AF] line-clamp-2 mb-4 leading-relaxed font-normal">
                       {item.description}
                     </p>
 
                     {/* Tasting notes */}
-                    <div className="flex flex-wrap gap-1 mb-4">
+                    <div className="flex flex-wrap gap-1.5 mb-4">
                       {item.tastingNotes.slice(0, 2).map((note) => (
                         <span
                           key={note}
-                          className="text-[10px] px-2 py-0.5 rounded-md bg-[#FAF6F0] text-[#4A2818] border border-[#E8D8C8] font-medium"
+                          className="text-[10px] px-2.5 py-0.5 rounded-md bg-[#22252D] text-[#D1D5DB] border border-[#303440] font-medium"
                         >
                           {note}
                         </span>
@@ -103,14 +103,14 @@ export default function SpecialOffers() {
                   </div>
 
                   {/* Price & Avail Button */}
-                  <div className="pt-3 border-t border-[#E8D8C8]/60 flex items-center justify-between">
+                  <div className="pt-3 border-t border-[#2A2D36] flex items-center justify-between">
                     <div>
                       <div className="flex items-baseline gap-1.5">
-                        <span className="font-sans text-2xl font-extrabold tabular-nums text-[#24130B]">
+                        <span className="font-sans text-2xl font-extrabold tabular-nums text-[#FACC15]">
                           ₹{item.price}
                         </span>
                         {item.originalPrice && (
-                          <span className="text-xs text-[#9E8373] line-through font-medium tabular-nums">
+                          <span className="text-xs text-[#6B7280] line-through font-medium tabular-nums">
                             ₹{item.originalPrice}
                           </span>
                         )}
@@ -119,10 +119,10 @@ export default function SpecialOffers() {
 
                     <button
                       onClick={(e) => handleAvail(item, e)}
-                      className={`py-2 px-4 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 shadow-sm ${
+                      className={`py-2 px-4 rounded-full text-xs font-extrabold uppercase tracking-wider transition-all duration-200 flex items-center gap-1.5 shadow-sm cursor-pointer ${
                         inCart
-                          ? 'bg-[#24130B] text-white hover:bg-[#120905]'
-                          : 'bg-[#4A2818] hover:bg-[#24130B] text-white hover:shadow-md'
+                          ? 'bg-[#272A34] text-[#FACC15] border border-[#FACC15]/50'
+                          : 'bg-[#FACC15] hover:bg-[#EAB308] text-[#09090B] hover:shadow-md'
                       } active:scale-95`}
                     >
                       {inCart ? (
@@ -133,7 +133,7 @@ export default function SpecialOffers() {
                       ) : (
                         <>
                           <ShoppingBag className="w-3.5 h-3.5" />
-                          <span>Avail</span>
+                          <span>Order</span>
                         </>
                       )}
                     </button>
@@ -144,14 +144,14 @@ export default function SpecialOffers() {
           })}
         </div>
 
-        {/* Bottom Menu Trigger */}
-        <div className="mt-12 text-center">
+        {/* Bottom CTA */}
+        <div className="text-center mt-12">
           <a
             href="#menu"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4A2818] hover:text-[#C27A45] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FACC15] hover:text-[#FDE047] transition-colors"
           >
-            <span>Explore All 7 Services on Full Menu</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>View Full Menu</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </a>
         </div>
       </div>

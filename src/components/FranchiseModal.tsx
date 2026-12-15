@@ -27,7 +27,7 @@ export default function FranchiseModal({ isOpen, onClose }: FranchiseModalProps)
         particleCount: 50,
         spread: 70,
         origin: { y: 0.5 },
-        colors: ['#D89255', '#C27A45', '#4A2818'],
+        colors: ['#FACC15', '#EAB308', '#FFFFFF'],
       });
     } catch {
       // ignore
@@ -46,34 +46,33 @@ export default function FranchiseModal({ isOpen, onClose }: FranchiseModalProps)
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/75 backdrop-blur-md transition-opacity"
+        className="absolute inset-0 bg-black/80 backdrop-blur-md transition-opacity"
         onClick={onClose}
       />
 
-      <div className="relative w-full max-w-lg bg-[#FAF6F0] rounded-3xl shadow-2xl border border-[#E8D8C8] p-5 sm:p-8 max-h-[92vh] overflow-y-auto z-10 animate-fadeIn">
+      <div className="relative w-full max-w-lg bg-[#16181E] rounded-3xl shadow-2xl border border-[#2E323D] p-5 sm:p-8 max-h-[92vh] overflow-y-auto z-10 animate-fadeIn">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-[#7A6153] hover:bg-[#EBDCCB]/60 transition-colors"
+          className="absolute top-5 right-5 p-2 rounded-full text-[#9CA3AF] hover:bg-[#22252D] hover:text-white transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {submitted ? (
           <div className="text-center py-8">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto mb-4">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h3 className="font-serif text-2xl font-bold text-[#24130B] mb-2">
+            <h3 className="font-serif text-2xl font-bold text-[#F9FAFB] mb-2">
               Franchise Inquiry Received!
             </h3>
-            <p className="text-xs text-[#6E5548] leading-relaxed max-w-sm mx-auto mb-6">
-              Thank you, <strong className="text-[#24130B]">{name}</strong>. Our franchise team will connect with you on <strong className="text-[#24130B]">{phone}</strong> within 24 hours.
+            <p className="text-xs text-[#9CA3AF] leading-relaxed max-w-sm mx-auto mb-6">
+              Thank you, <strong className="text-[#FACC15]">{name}</strong>. Our franchise team will connect with you on <strong className="text-white">{phone}</strong> within 24 hours.
             </p>
             <button
               onClick={handleReset}
-              className="px-8 py-2.5 rounded-full bg-[#4A2818] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#24130B] transition-all"
+              className="px-8 py-2.5 rounded-full bg-[#FACC15] text-[#09090B] text-xs font-extrabold uppercase tracking-wider hover:bg-[#EAB308] transition-all cursor-pointer"
             >
               Close
             </button>
@@ -81,41 +80,40 @@ export default function FranchiseModal({ isOpen, onClose }: FranchiseModalProps)
         ) : (
           <>
             <div className="text-center mb-6">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBDCCB] text-[#4A2818] text-[10px] font-bold uppercase tracking-wider mb-2">
-                <Building2 className="w-3.5 h-3.5 text-[#C27A45]" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#22252D] border border-[#FACC15]/30 text-[#FACC15] text-[10px] font-bold uppercase tracking-wider mb-2">
+                <Building2 className="w-3.5 h-3.5 text-[#FACC15]" />
                 Business Opportunity
               </div>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#24130B]">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#F9FAFB]">
                 Partner With Coffee Kathalu
               </h3>
-              <p className="text-xs text-[#7A6153] mt-1.5 max-w-sm mx-auto">
-                Launch your own profitable cafe serving Coffee, Tea, Snacks, Shakes, Fast Food &amp; Biryani.
+              <p className="text-xs text-[#9CA3AF] mt-1.5 max-w-sm mx-auto">
+                Launch your own profitable café serving Coffee, Tea, Snacks, Shakes, Fast Food &amp; Biryani.
               </p>
             </div>
 
-            {/* Highlights */}
-            <div className="grid grid-cols-2 gap-2.5 mb-6 bg-[#F5ECE1] p-3 rounded-2xl border border-[#E8D8C8] text-[11px] text-[#4A2818]">
+            <div className="grid grid-cols-2 gap-2.5 mb-6 bg-[#1E2028] p-3 rounded-2xl border border-[#2E323D] text-[11px] text-[#E5E7EB]">
               <div className="flex items-center gap-1.5 font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-[#C27A45] shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
                 <span>Low Setup Investment</span>
               </div>
               <div className="flex items-center gap-1.5 font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-[#C27A45] shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
                 <span>Proven High Margin Menu</span>
               </div>
               <div className="flex items-center gap-1.5 font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-[#C27A45] shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
                 <span>Full Barista Training</span>
               </div>
               <div className="flex items-center gap-1.5 font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-[#C27A45] shrink-0" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FACC15] shrink-0" />
                 <span>Complete Branding Setup</span>
               </div>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-3.5">
               <div>
-                <label className="block text-xs font-bold uppercase text-[#4A2818] mb-1">
+                <label className="block text-xs font-bold uppercase text-[#D1D5DB] mb-1">
                   Your Full Name
                 </label>
                 <input
@@ -124,13 +122,13 @@ export default function FranchiseModal({ isOpen, onClose }: FranchiseModalProps)
                   placeholder="Enter your name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E8D8C8] text-xs text-[#24130B] focus:outline-none focus:ring-2 focus:ring-[#C27A45]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1014] border border-[#2E323D] text-xs text-[#F9FAFB] placeholder-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#FACC15]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-[#4A2818] mb-1">
+                  <label className="block text-xs font-bold uppercase text-[#D1D5DB] mb-1">
                     Contact Number
                   </label>
                   <input
@@ -139,11 +137,11 @@ export default function FranchiseModal({ isOpen, onClose }: FranchiseModalProps)
                     placeholder="9014891413"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E8D8C8] text-xs text-[#24130B] focus:outline-none focus:ring-2 focus:ring-[#C27A45]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1014] border border-[#2E323D] text-xs text-[#F9FAFB] placeholder-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#FACC15]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase text-[#4A2818] mb-1">
+                  <label className="block text-xs font-bold uppercase text-[#D1D5DB] mb-1">
                     Target City / Area
                   </label>
                   <input
@@ -152,25 +150,25 @@ export default function FranchiseModal({ isOpen, onClose }: FranchiseModalProps)
                     placeholder="e.g. Warangal / Hanamkonda"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E8D8C8] text-xs text-[#24130B] focus:outline-none focus:ring-2 focus:ring-[#C27A45]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1014] border border-[#2E323D] text-xs text-[#F9FAFB] placeholder-[#6B7280] focus:outline-none focus:ring-2 focus:ring-[#FACC15]"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full bg-[#4A2818] hover:bg-[#24130B] text-white text-xs font-bold uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 mt-2 active:scale-95"
+                className="w-full py-3.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#09090B] text-xs font-extrabold uppercase tracking-wider transition-all duration-200 shadow-md flex items-center justify-center gap-2 mt-2 active:scale-95 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Submit Franchise Inquiry</span>
               </button>
             </form>
 
-            <div className="mt-4 pt-3 border-t border-[#E8D8C8] text-center">
-              <span className="text-xs text-[#7A6153]">Direct Franchise Hotline: </span>
+            <div className="mt-4 pt-3 border-t border-[#2A2D36] text-center">
+              <span className="text-xs text-[#9CA3AF]">Direct Franchise Hotline: </span>
               <a
                 href={`tel:${CAFE_INFO.franchisePhone}`}
-                className="text-xs font-bold text-[#C27A45] hover:underline"
+                className="text-xs font-bold text-[#FACC15] hover:underline tabular-nums"
               >
                 +91 {CAFE_INFO.franchisePhone}
               </a>
