@@ -33,9 +33,36 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Official Black & Yellow Master Banner Header */}
-        <div className="mb-8 sm:mb-10 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#050507] p-2 sm:p-3.5 border border-[#FACC15]/30 shadow-[0_18px_50px_-15px_rgba(250,204,21,0.18)] max-w-4xl mx-auto group hover:border-[#FACC15]/60 transition-all duration-300">
-          <div className="relative w-full aspect-[1024/163]">
+        {/* Official Black & Yellow Master Banner Header — Big & Bold on Mobile and Desktop */}
+        <div className="mb-8 sm:mb-10 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#050507] p-3 sm:p-5 border-2 border-[#FACC15]/40 shadow-[0_20px_60px_-12px_rgba(250,204,21,0.24)] max-w-6xl mx-auto group hover:border-[#FACC15]/70 transition-all duration-300">
+          {/* Mobile: Large high-impact stacked English & Telugu brand marks */}
+          <div className="sm:hidden flex flex-col items-center gap-2 py-1">
+            <div className="relative w-full max-w-[310px] aspect-[350/138]">
+              <Image
+                src={CAFE_INFO.logoEnglish}
+                alt="Coffee Kathalu Cafe Logo"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+            <div className="w-4/5 h-[1px] bg-white/15" />
+            <div className="relative w-full max-w-[240px] aspect-[290/138]">
+              <Image
+                src={CAFE_INFO.logoTelugu}
+                alt="కాఫీ కథలు కేఫ్ లోగో"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+            <p className="text-[10px] font-bold tracking-[0.14em] text-[#FACC15] uppercase text-center pt-1">
+              COFFEE | TEA | SNACKS | MILKSHAKES | JUICES | FAST FOOD | BIRYANI
+            </p>
+          </div>
+
+          {/* Tablet & Desktop: Full-Width Large Master Banner */}
+          <div className="hidden sm:block relative w-full aspect-[1024/163]">
             <Image
               src={CAFE_INFO.logoBanner}
               alt="Coffee Kathalu Official Logo Banner"

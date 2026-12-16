@@ -74,7 +74,7 @@ export default function Navbar({ onOpenFranchise }: NavbarProps) {
           <div className="flex items-center justify-between">
             {/* Logo: Official Brand Logo Emblem */}
             <Link href="#home" className="flex items-center gap-2.5 group">
-              <div className="relative h-10 w-28 sm:h-12 sm:w-36 rounded-xl bg-black px-2 py-1 border border-[#FACC15]/30 shadow-sm group-hover:border-[#FACC15] group-hover:scale-105 transition-all duration-200">
+              <div className="relative h-11 w-32 sm:h-13 sm:w-40 rounded-xl bg-black px-2 py-1 border border-[#FACC15]/35 shadow-sm group-hover:border-[#FACC15] group-hover:scale-105 transition-all duration-200">
                 <Image
                   src={CAFE_INFO.logoEnglish}
                   alt="Coffee Kathalu Official Logo"
