@@ -33,43 +33,58 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Official Black & Yellow Master Banner Header — Big & Bold on Mobile and Desktop */}
-        <div className="mb-8 sm:mb-10 rounded-2xl sm:rounded-3xl overflow-hidden bg-[#050507] p-3 sm:p-5 border-2 border-[#FACC15]/40 shadow-[0_20px_60px_-12px_rgba(250,204,21,0.24)] max-w-6xl mx-auto group hover:border-[#FACC15]/70 transition-all duration-300">
-          {/* Mobile: Large high-impact stacked English & Telugu brand marks */}
-          <div className="sm:hidden flex flex-col items-center gap-2 py-1">
-            <div className="relative w-full max-w-[310px] aspect-[350/138]">
-              <Image
-                src={CAFE_INFO.logoEnglish}
-                alt="Coffee Kathalu Cafe Logo"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <div className="w-4/5 h-[1px] bg-white/15" />
-            <div className="relative w-full max-w-[240px] aspect-[290/138]">
-              <Image
-                src={CAFE_INFO.logoTelugu}
-                alt="కాఫీ కథలు కేఫ్ లోగో"
-                fill
-                className="object-contain"
-                priority
-              />
-            </div>
-            <p className="text-[10px] font-bold tracking-[0.14em] text-[#FACC15] uppercase text-center pt-1">
-              COFFEE | TEA | SNACKS | MILKSHAKES | JUICES | FAST FOOD | BIRYANI
-            </p>
-          </div>
+        {/* Official Coffee Kathalu Master Banner over Vibrant Yellow & White Coffee Image Background */}
+        <div className="relative mb-8 sm:mb-10 rounded-2xl sm:rounded-3xl overflow-hidden py-7 px-3 sm:py-11 sm:px-10 border-2 border-[#FACC15]/70 shadow-[0_24px_70px_-14px_rgba(250,204,21,0.35)] max-w-6xl mx-auto group transition-all duration-300">
+          {/* Yellow & Creamy White Steaming Latte Cups Coffee Background */}
+          <Image
+            src="/coffee-banner-yellow-white.jpg"
+            alt="Coffee Kathalu Golden Yellow and Creamy White Coffee Backdrop"
+            fill
+            className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
+            priority
+          />
 
-          {/* Tablet & Desktop: Full-Width Large Master Banner */}
-          <div className="hidden sm:block relative w-full aspect-[1024/163]">
-            <Image
-              src={CAFE_INFO.logoBanner}
-              alt="Coffee Kathalu Official Logo Banner"
-              fill
-              className="object-contain"
-              priority
-            />
+          {/* Subtle center contrast vignette */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-white/10 to-black/10 pointer-events-none" />
+
+          {/* Centered Brand Crest Plaque (Black Signboard over Yellow/White Coffee Background) */}
+          <div className="relative z-10 mx-auto max-w-[335px] sm:max-w-4xl rounded-2xl bg-[#09090B]/95 backdrop-blur-md p-3 sm:p-4 border border-[#FACC15]/60 shadow-2xl">
+            {/* Mobile: Large stacked English & Telugu brand marks */}
+            <div className="sm:hidden flex flex-col items-center gap-2 py-0.5">
+              <div className="relative w-full max-w-[300px] aspect-[350/138]">
+                <Image
+                  src={CAFE_INFO.logoEnglish}
+                  alt="Coffee Kathalu Cafe Logo"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <div className="w-4/5 h-[1px] bg-white/15" />
+              <div className="relative w-full max-w-[230px] aspect-[290/138]">
+                <Image
+                  src={CAFE_INFO.logoTelugu}
+                  alt="కాఫీ కథలు కేఫ్ లోగో"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <p className="text-[10px] font-bold tracking-[0.12em] text-[#FACC15] uppercase text-center pt-1">
+                COFFEE | TEA | SNACKS | MILKSHAKES | JUICES | FAST FOOD | BIRYANI
+              </p>
+            </div>
+
+            {/* Tablet & Desktop: Full-Width Large Master Banner */}
+            <div className="hidden sm:block relative w-full aspect-[1024/163]">
+              <Image
+                src={CAFE_INFO.logoBanner}
+                alt="Coffee Kathalu Official Logo Banner"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
           </div>
         </div>
 
