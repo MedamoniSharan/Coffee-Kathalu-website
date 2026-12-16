@@ -17,12 +17,20 @@ import FranchiseModal from '@/components/FranchiseModal';
 import FloatingCartBar from '@/components/FloatingCartBar';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import ToastNotification from '@/components/ToastNotification';
+import IntroVideoOverlay from '@/components/IntroVideoOverlay';
 
 export default function Home() {
   const [isFranchiseOpen, setIsFranchiseOpen] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#09090B] text-[#F9FAFB]">
+      {/* Brand Intro Video Splash */}
+      <IntroVideoOverlay
+        isOpen={showIntro}
+        onComplete={() => setShowIntro(false)}
+      />
+
       {/* Navigation Bar with Franchise Trigger */}
       <Navbar
         onOpenFranchise={() => setIsFranchiseOpen(true)}
@@ -30,8 +38,8 @@ export default function Home() {
 
       {/* Main Content Sections */}
       <main className="flex-1">
-        {/* 1. Hero Section: "Every Cup Has A Story... / ప్రతి కప్పుది ఓ కథే..." */}
-        <HeroSection />
+        {/* 1. Hero Section: "Every Cup Has A Story" */}
+        <HeroSection onReplayIntro={() => setShowIntro(true)} />
 
         {/* 2. Special Offers: "ENJOY THE NEW SALE OFFERS" */}
         <SpecialOffers />

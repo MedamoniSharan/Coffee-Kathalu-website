@@ -2,13 +2,17 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, Coffee, Clock, Phone, Sparkles, Flame, CheckCircle2, MessageSquare, Store } from 'lucide-react';
+import { ArrowRight, Coffee, Clock, Phone, Sparkles, Flame, CheckCircle2, MessageSquare, Store, Play } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { MENU_ITEMS, SPECIAL_OFFERS, CAFE_INFO } from '@/data/coffeeData';
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  onReplayIntro?: () => void;
+}
+
+export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
   const { addToCart, setIsReservationOpen } = useCart();
-  const [activeVisual, setActiveVisual] = useState<'ritual' | 'store'>('ritual');
+  const [activeVisual, setActiveVisual] = useState<'ritual' | 'store' | 'intro'>('ritual');
   const featuredOffer = MENU_ITEMS.find((m) => m.id === 'cof-1') || SPECIAL_OFFERS[1]; // Signature Coffee
 
   return (
@@ -127,6 +131,16 @@ export default function HeroSection() {
                 <Sparkles className="w-3.5 h-3.5 text-[#FACC15]" />
                 <span>Reserve a Table</span>
               </button>
+
+              {onReplayIntro && (
+                <button
+                  onClick={onReplayIntro}
+                  className="text-xs font-semibold text-[#FACC15] hover:text-[#FDE047] underline underline-offset-4 py-1 flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Watch Intro</span>
+                </button>
+              )}
             </div>
 
             {/* Proof Metric Tiles — Black, Grey & Yellow */}
@@ -149,10 +163,10 @@ export default function HeroSection() {
           {/* Right Column: Layered Original Store + Coffee Visual Showcase */}
           <div className="lg:col-span-5 relative flex flex-col justify-center items-center w-full">
             {/* Visual Selector Pills */}
-            <div className="flex items-center gap-1.5 sm:gap-2 mb-3 sm:mb-4 bg-[#181A20] p-1 rounded-full border border-[#2E323D] shadow-lg z-30">
+            <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5 mb-3 sm:mb-4 bg-[#181A20] p-1 rounded-full border border-[#2E323D] shadow-lg z-30">
               <button
                 onClick={() => setActiveVisual('ritual')}
-                className={`px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeVisual === 'ritual'
                     ? 'bg-[#FACC15] text-[#09090B] shadow'
                     : 'text-[#D1D5DB] hover:text-white'
@@ -163,7 +177,7 @@ export default function HeroSection() {
               </button>
               <button
                 onClick={() => setActiveVisual('store')}
-                className={`px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   activeVisual === 'store'
                     ? 'bg-[#FACC15] text-[#09090B] shadow'
                     : 'text-[#D1D5DB] hover:text-white'
@@ -172,6 +186,17 @@ export default function HeroSection() {
                 <Store className={`w-3.5 h-3.5 ${activeVisual === 'store' ? 'text-[#09090B]' : 'text-[#FACC15]'}`} />
                 <span>Original Store</span>
               </button>
+              <button
+                onClick={() => setActiveVisual('intro')}
+                className={`px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  activeVisual === 'intro'
+                    ? 'bg-[#FACC15] text-[#09090B] shadow'
+                    : 'text-[#D1D5DB] hover:text-white'
+                }`}
+              >
+                <Play className={`w-3.5 h-3.5 fill-current ${activeVisual === 'intro' ? 'text-[#09090B]' : 'text-[#FACC15]'}`} />
+                <span>Intro Video</span>
+              </button>
             </div>
 
             <div className="relative w-full max-w-[310px] sm:max-w-[430px] aspect-square flex items-center justify-center">
@@ -179,43 +204,71 @@ export default function HeroSection() {
               <div className="absolute inset-0 rounded-full border border-[#FACC15]/25 bg-gradient-to-tr from-[#16181E] to-[#232630] shadow-inner" />
 
               {/* Main Visual Display */}
-              <div className="relative z-20 w-[88%] h-[88%] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-[#2A2D36] group">
-                <Image
-                  src={activeVisual === 'ritual' ? '/hero-coffee-splash.jpg' : CAFE_INFO.storefrontImage}
-                  alt={
-                    activeVisual === 'ritual'
-                      ? 'Coffee Kathalu Signature Coffee Ritual 3D Splash'
-                      : 'Coffee Kathalu Original Cafe Storefront at Rangashaipet'
-                  }
-                  fill
-                  priority
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+              <div className="relative z-20 w-[88%] h-[88%] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-[#2A2D36] group bg-black">
+                {activeVisual === 'intro' ? (
+                  <video
+                    src="/intro-video.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-full object-contain bg-black"
+                  />
+                ) : (
+                  <Image
+                    src={activeVisual === 'ritual' ? '/hero-coffee-splash.jpg' : CAFE_INFO.storefrontImage}
+                    alt={
+                      activeVisual === 'ritual'
+                        ? 'Coffee Kathalu Signature Coffee Ritual 3D Splash'
+                        : 'Coffee Kathalu Original Cafe Storefront at Rangashaipet'
+                    }
+                    fill
+                    priority
+                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  />
+                )}
 
                 {/* Ambient Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/20 pointer-events-none" />
 
                 {/* Floating Bottom Card */}
                 <div className="absolute bottom-2.5 sm:bottom-3 left-2.5 sm:left-3 right-2.5 sm:right-3 bg-[#111216]/95 backdrop-blur-md rounded-xl sm:rounded-2xl p-2.5 sm:p-3 border border-[#FACC15]/30 flex items-center justify-between shadow-xl">
                   <div className="flex items-center gap-2 sm:gap-2.5 truncate">
                     <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FACC15] text-[#09090B] flex items-center justify-center shrink-0 shadow">
-                      <Coffee className="w-4 h-4" />
+                      {activeVisual === 'intro' ? <Play className="w-4 h-4 fill-current" /> : <Coffee className="w-4 h-4" />}
                     </div>
                     <div className="truncate">
                       <p className="text-[11px] sm:text-xs font-bold text-[#F9FAFB] truncate">
-                        {activeVisual === 'ritual' ? 'Signature Filter Coffee' : 'Rangashaipet Original Store'}
+                        {activeVisual === 'intro'
+                          ? 'Coffee Kathalu Café Intro'
+                          : activeVisual === 'ritual'
+                          ? 'Signature Filter Coffee'
+                          : 'Rangashaipet Original Store'}
                       </p>
                       <p className="text-[10px] sm:text-[11px] text-[#FACC15] font-semibold truncate tabular-nums">
-                        {activeVisual === 'ritual' ? `Fresh Brew • ₹${featuredOffer.price}` : '19-6-288/1, Warangal'}
+                        {activeVisual === 'intro'
+                          ? 'Every Cup Has A Story'
+                          : activeVisual === 'ritual'
+                          ? `Fresh Brew • ₹${featuredOffer.price}`
+                          : '19-6-288/1, Warangal'}
                       </p>
                     </div>
                   </div>
-                  <button
-                    onClick={() => addToCart(featuredOffer)}
-                    className="px-3 sm:px-3.5 py-1.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#09090B] text-[11px] sm:text-xs font-extrabold rounded-full shadow transition-all active:scale-95 shrink-0 ml-1.5 cursor-pointer"
-                  >
-                    Order
-                  </button>
+                  {activeVisual === 'intro' && onReplayIntro ? (
+                    <button
+                      onClick={onReplayIntro}
+                      className="px-3 sm:px-3.5 py-1.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#09090B] text-[11px] sm:text-xs font-extrabold rounded-full shadow transition-all active:scale-95 shrink-0 ml-1.5 cursor-pointer"
+                    >
+                      Fullscreen
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => addToCart(featuredOffer)}
+                      className="px-3 sm:px-3.5 py-1.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#09090B] text-[11px] sm:text-xs font-extrabold rounded-full shadow transition-all active:scale-95 shrink-0 ml-1.5 cursor-pointer"
+                    >
+                      Order
+                    </button>
+                  )}
                 </div>
               </div>
 
