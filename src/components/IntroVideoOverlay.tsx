@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Volume2, VolumeX, ArrowRight, Play } from 'lucide-react';
+import { Volume2, VolumeX, ArrowRight, Play, Loader2 } from 'lucide-react';
 import { CAFE_INFO } from '@/data/coffeeData';
 
 interface IntroVideoOverlayProps {
@@ -15,6 +15,7 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
   const [isFading, setIsFading] = useState(false);
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const [needsTapToPlay, setNeedsTapToPlay] = useState(false);
 
   const finishIntro = () => {
@@ -22,13 +23,21 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
     setIsFading(true);
     setTimeout(() => {
       setIsFading(false);
+      setIsVideoReady(false);
       setProgress(0);
       onComplete();
     }, 450);
   };
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      document.body.style.overflow = '';
+      return;
+    }
+
+    // Lock background scrolling while intro overlay is open
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const vid = videoRef.current;
     if (vid) {
@@ -46,7 +55,10 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
       finishIntro();
     }, 9500);
 
-    return () => clearTimeout(safetyTimer);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      clearTimeout(safetyTimer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
@@ -109,11 +121,22 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
             muted={isMuted}
             playsInline
             preload="auto"
+            onPlaying={() => setIsVideoReady(true)}
             onEnded={finishIntro}
             onError={finishIntro}
             onTimeUpdate={handleTimeUpdate}
             className="w-full h-full object-contain bg-black"
           />
+
+          {/* Subtle Branded Loader while buffering on first open */}
+          {!isVideoReady && !needsTapToPlay && (
+            <div className="absolute inset-0 bg-[#09090B] flex flex-col items-center justify-center gap-2.5 pointer-events-none">
+              <Loader2 className="w-7 h-7 text-[#FACC15] animate-spin" />
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-[#9CA3AF]">
+                Brewing Experience...
+              </span>
+            </div>
+          )}
 
           {/* Tap-to-play fallback overlay if browser blocked autoplay */}
           {needsTapToPlay && (
