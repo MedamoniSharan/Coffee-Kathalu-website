@@ -1,9 +1,7 @@
 'use client';
 
 import React, { useRef, useState, useEffect } from 'react';
-import Image from 'next/image';
-import { Volume2, VolumeX, ArrowRight, Play, Loader2 } from 'lucide-react';
-import { CAFE_INFO } from '@/data/coffeeData';
+import { Volume2, VolumeX, ArrowRight, Play } from 'lucide-react';
 
 interface IntroVideoOverlayProps {
   isOpen: boolean;
@@ -13,7 +11,6 @@ interface IntroVideoOverlayProps {
 export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOverlayProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isMuted, setIsMuted] = useState(true);
-  const [progress, setProgress] = useState(0);
   const [isFading, setIsFading] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [needsTapToPlay, setNeedsTapToPlay] = useState(false);
@@ -24,9 +21,8 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
     setTimeout(() => {
       setIsFading(false);
       setIsVideoReady(false);
-      setProgress(0);
       onComplete();
-    }, 450);
+    }, 650);
   };
 
   useEffect(() => {
@@ -35,7 +31,6 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
       return;
     }
 
-    // Lock background scrolling while intro overlay is open
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -50,10 +45,9 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
       }
     }
 
-    // Fallback auto-exit timer if video stalls on slow connections (9s max)
     const safetyTimer = setTimeout(() => {
       finishIntro();
-    }, 9500);
+    }, 8500);
 
     return () => {
       document.body.style.overflow = prevOverflow;
@@ -72,13 +66,6 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
     }
   };
 
-  const handleTimeUpdate = () => {
-    const vid = videoRef.current;
-    if (vid && vid.duration > 0) {
-      setProgress(Math.min(100, (vid.currentTime / vid.duration) * 100));
-    }
-  };
-
   const handleTapPlay = () => {
     const vid = videoRef.current;
     if (vid) {
@@ -88,32 +75,46 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#09090B] flex flex-col items-center justify-center p-4 sm:p-6 transition-opacity duration-500 ${
-        isFading ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      className={`fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center overflow-hidden transition-all duration-700 ease-out ${
+        isFading ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
       }`}
     >
-      {/* Subtle Golden Yellow Radial Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-[#FACC15]/12 rounded-full blur-[150px] pointer-events-none" />
+      {/* Subtle Luxury Gold Ambient Spotlight Behind Logo Animation */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[75vw] max-w-[680px] h-[340px] bg-[#FACC15]/10 rounded-full blur-[130px] pointer-events-none animate-glow" />
 
-      <div className="relative z-10 w-full max-w-4xl flex flex-col items-center">
-        {/* Brand Top Header */}
-        <div className="mb-4 sm:mb-6 flex flex-col items-center text-center">
-          <div className="relative h-10 w-36 sm:h-12 sm:w-44 mb-2">
-            <Image
-              src={CAFE_INFO.logoEnglish}
-              alt="Coffee Kathalu Café"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-          <p className="font-serif text-base sm:text-xl font-bold text-[#F9FAFB] tracking-wide">
-            Every Cup Has A Story
-          </p>
+      {/* Top Subtle Brand Coordinate & Minimal Controls */}
+      <div className="absolute top-5 sm:top-7 left-5 right-5 sm:left-8 sm:right-8 z-20 flex items-center justify-between">
+        <div className="flex items-center gap-2 text-[10px] sm:text-xs tracking-[0.22em] uppercase text-[#9CA3AF] font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15]" />
+          <span>Warangal • Est. Café</span>
         </div>
 
-        {/* 16:9 Framed Cinema Video Container */}
-        <div className="relative w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden bg-black border-2 border-[#FACC15]/45 shadow-[0_24px_70px_-12px_rgba(250,204,21,0.28)]">
+        <div className="flex items-center gap-2.5">
+          <button
+            onClick={handleToggleMute}
+            aria-label={isMuted ? 'Unmute intro audio' : 'Mute intro audio'}
+            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/15 flex items-center justify-center text-[#D1D5DB] hover:text-[#FACC15] transition-colors cursor-pointer"
+          >
+            {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5 text-[#FACC15]" />}
+          </button>
+
+          <button
+            onClick={finishIntro}
+            className="px-4 py-1.5 rounded-full bg-white/5 hover:bg-[#FACC15] border border-white/15 hover:border-[#FACC15] text-[#F9FAFB] hover:text-[#09090B] text-[11px] font-semibold tracking-widest uppercase flex items-center gap-1.5 transition-all duration-300 cursor-pointer"
+          >
+            <span>Enter</span>
+            <ArrowRight className="w-3 h-3" />
+          </button>
+        </div>
+      </div>
+
+      {/* Seamless Full-Stage Video Canvas (Zero Box, Zero Borders — Melts Into Pure Black) */}
+      <div className="relative z-10 w-full max-w-5xl px-2 sm:px-6 flex items-center justify-center">
+        <div
+          className={`relative w-full aspect-video transition-opacity duration-700 ${
+            isVideoReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
           <video
             ref={videoRef}
             src="/intro-video.mp4"
@@ -124,71 +125,52 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
             onPlaying={() => setIsVideoReady(true)}
             onEnded={finishIntro}
             onError={finishIntro}
-            onTimeUpdate={handleTimeUpdate}
-            className="w-full h-full object-contain bg-black"
+            className="w-full h-full object-contain mix-blend-lighten select-none pointer-events-none"
           />
+          {/* Edge vignette mask so any rectangular edge disappears completely into pure black */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                'radial-gradient(ellipse at center, transparent 58%, #000000 98%)',
+            }}
+          />
+        </div>
 
-          {/* Subtle Branded Loader while buffering on first open */}
-          {!isVideoReady && !needsTapToPlay && (
-            <div className="absolute inset-0 bg-[#09090B] flex flex-col items-center justify-center gap-2.5 pointer-events-none">
-              <Loader2 className="w-7 h-7 text-[#FACC15] animate-spin" />
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-[#9CA3AF]">
-                Brewing Experience...
-              </span>
+        {/* Minimal pulsing golden line loader before first keyframe */}
+        {!isVideoReady && !needsTapToPlay && (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pointer-events-none">
+            <div className="w-12 h-[2px] bg-[#FACC15]/30 overflow-hidden rounded-full">
+              <div className="w-1/2 h-full bg-[#FACC15] animate-pulse rounded-full" />
             </div>
-          )}
-
-          {/* Tap-to-play fallback overlay if browser blocked autoplay */}
-          {needsTapToPlay && (
-            <button
-              onClick={handleTapPlay}
-              className="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-3 cursor-pointer"
-            >
-              <div className="w-16 h-16 rounded-full bg-[#FACC15] text-[#09090B] flex items-center justify-center shadow-xl">
-                <Play className="w-7 h-7 ml-1 fill-current" />
-              </div>
-              <span className="text-xs font-bold uppercase tracking-wider text-white">
-                Tap to Play Intro
-              </span>
-            </button>
-          )}
-
-          {/* Bottom Progress Bar */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/15">
-            <div
-              className="h-full bg-[#FACC15] transition-all duration-150 ease-linear"
-              style={{ width: `${progress}%` }}
-            />
           </div>
-        </div>
+        )}
 
-        {/* Controls Footer */}
-        <div className="w-full mt-4 sm:mt-5 flex items-center justify-between gap-3">
+        {/* Minimalist Play trigger if browser strict autoplay pauses it */}
+        {needsTapToPlay && (
           <button
-            onClick={handleToggleMute}
-            className="px-4 py-2 rounded-full bg-[#181A20] hover:bg-[#22252D] border border-[#2E323D] text-[#F9FAFB] text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer"
+            onClick={handleTapPlay}
+            className="absolute inset-0 flex flex-col items-center justify-center gap-3 cursor-pointer"
           >
-            {isMuted ? (
-              <>
-                <VolumeX className="w-4 h-4 text-[#9CA3AF]" />
-                <span>Unmute Sound</span>
-              </>
-            ) : (
-              <>
-                <Volume2 className="w-4 h-4 text-[#FACC15]" />
-                <span>Sound On</span>
-              </>
-            )}
+            <div className="w-14 h-14 rounded-full border border-[#FACC15]/60 bg-[#FACC15]/10 text-[#FACC15] flex items-center justify-center hover:bg-[#FACC15] hover:text-black transition-all">
+              <Play className="w-5 h-5 ml-0.5 fill-current" />
+            </div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#D1D5DB]">
+              Begin Experience
+            </span>
           </button>
+        )}
+      </div>
 
-          <button
-            onClick={finishIntro}
-            className="px-5 sm:px-6 py-2.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#09090B] text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 shadow-lg transition-all active:scale-95 cursor-pointer"
-          >
-            <span>Skip Intro</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </div>
+      {/* Subtle Cinematic Bottom Signature */}
+      <div className="absolute bottom-7 sm:bottom-9 left-4 right-4 z-20 flex flex-col items-center text-center pointer-events-none">
+        <div className="w-10 h-[1px] bg-[#FACC15]/50 mb-3" />
+        <p className="font-serif text-sm sm:text-base tracking-[0.22em] uppercase text-[#E5E7EB]/90">
+          Every Cup Has A Story
+        </p>
+        <p className="font-telugu text-xs sm:text-sm text-[#FACC15]/85 mt-1">
+          ప్రతి కప్పుది ఓ కథే...
+        </p>
       </div>
     </div>
   );
