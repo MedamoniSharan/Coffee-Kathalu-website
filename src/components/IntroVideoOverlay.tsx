@@ -10,33 +10,47 @@ interface IntroVideoOverlayProps {
 
 export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOverlayProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const finishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isFadingRef = useRef(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isFading, setIsFading] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [needsTapToPlay, setNeedsTapToPlay] = useState(false);
 
   const finishIntro = () => {
-    if (isFading) return;
+    if (isFadingRef.current) return;
+    isFadingRef.current = true;
+    if (finishTimerRef.current) {
+      clearTimeout(finishTimerRef.current);
+      finishTimerRef.current = null;
+    }
     setIsFading(true);
     setTimeout(() => {
+      isFadingRef.current = false;
       setIsFading(false);
       setIsVideoReady(false);
       onComplete();
-    }, 650);
+    }, 400);
   };
 
   useEffect(() => {
     if (!isOpen) {
       document.body.style.overflow = '';
+      if (finishTimerRef.current) {
+        clearTimeout(finishTimerRef.current);
+        finishTimerRef.current = null;
+      }
       return;
     }
 
+    isFadingRef.current = false;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const vid = videoRef.current;
     if (vid) {
       vid.currentTime = 0;
+      vid.playbackRate = 2.3;
       const playPromise = vid.play();
       if (playPromise !== undefined) {
         playPromise.catch(() => {
@@ -45,13 +59,18 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
       }
     }
 
+    // Guarantees intro closes within ~2.6-3s total
     const safetyTimer = setTimeout(() => {
       finishIntro();
-    }, 8500);
+    }, 3000);
 
     return () => {
       document.body.style.overflow = prevOverflow;
       clearTimeout(safetyTimer);
+      if (finishTimerRef.current) {
+        clearTimeout(finishTimerRef.current);
+        finishTimerRef.current = null;
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
@@ -69,13 +88,14 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
   const handleTapPlay = () => {
     const vid = videoRef.current;
     if (vid) {
+      vid.playbackRate = 2.3;
       vid.play().then(() => setNeedsTapToPlay(false)).catch(() => finishIntro());
     }
   };
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center overflow-hidden transition-all duration-700 ease-out ${
+      className={`fixed inset-0 z-[100] bg-black flex flex-col items-center justify-center overflow-hidden transition-all duration-400 ease-out ${
         isFading ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
       }`}
     >
@@ -122,7 +142,15 @@ export default function IntroVideoOverlay({ isOpen, onComplete }: IntroVideoOver
             muted={isMuted}
             playsInline
             preload="auto"
-            onPlaying={() => setIsVideoReady(true)}
+            onPlaying={() => {
+              setIsVideoReady(true);
+              if (videoRef.current) videoRef.current.playbackRate = 2.3;
+              if (!finishTimerRef.current) {
+                finishTimerRef.current = setTimeout(() => {
+                  finishIntro();
+                }, 2400);
+              }
+            }}
             onEnded={finishIntro}
             onError={finishIntro}
             className="w-full h-full object-contain mix-blend-lighten select-none pointer-events-none"
