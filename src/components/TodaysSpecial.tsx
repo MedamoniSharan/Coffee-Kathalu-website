@@ -115,12 +115,12 @@ export default function TodaysSpecial() {
 
             {/* Right Column: Hero Visual */}
             <div className="lg:col-span-5 relative flex justify-center w-full">
-              <div className="relative w-full max-w-[290px] sm:max-w-[340px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-[#2E323D] group">
+              <div className="relative w-full max-w-[290px] sm:max-w-[340px] aspect-square rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 border-[#FACC15]/40 group img-fx-shine">
                 <Image
                   src="/todays-special-luxury.jpg"
                   alt="Today's Special: Coffee Time at Coffee Kathalu"
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="object-cover img-fx-kenburns group-hover:scale-110 group-hover:brightness-105 transition-all duration-700"
                 />
 
                 {/* Golden Yellow Stamp */}

@@ -13,14 +13,14 @@ export default function AboutSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Column: Authentic Shop Original Photo (4th uploaded pic) */}
+          {/* Left Column: Authentic Shop Original Photo */}
           <div className="lg:col-span-6 relative">
-            <div className="relative rounded-[28px] overflow-hidden shadow-2xl border-2 border-[#FACC15]/40 aspect-[4/3] group bg-[#09090B]">
+            <div className="relative rounded-[28px] overflow-hidden shadow-2xl border-2 border-[#FACC15]/45 aspect-[4/3] group bg-[#09090B] img-fx-shine">
               <Image
                 src={CAFE_INFO.storefrontImage}
                 alt="Coffee Kathalu Original Storefront - Rangashaipet, Warangal"
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                className="object-cover img-fx-kenburns group-hover:scale-110 group-hover:brightness-105 transition-all duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 

@@ -123,6 +123,69 @@
   animation: pulseGlow 4s ease-in-out infinite;
 }
 
+/* Luxury Photo Motion & Luminous Golden Sheen Effects */
+@keyframes kenBurnsSlow {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+}
+
+@keyframes shineSweep {
+  0%, 65% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.img-fx-kenburns {
+  animation: kenBurnsSlow 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.img-fx-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.img-fx-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(250, 204, 21, 0.14) 45%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(250, 204, 21, 0.14) 55%,
+    transparent 100%
+  );
+  animation: shineSweep 7.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle,
+  .animate-float-delayed,
+  .animate-steam,
+  .animate-glow,
+  .img-fx-kenburns,
+  .img-fx-shine::after {
+    animation: none !important;
+  }
+}
+
 /* Hide scrollbar for smooth mobile swipeable rows */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

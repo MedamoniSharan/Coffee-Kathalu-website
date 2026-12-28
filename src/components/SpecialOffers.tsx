@@ -60,15 +60,15 @@ export default function SpecialOffers() {
                 className="bg-[#181A20] rounded-3xl overflow-hidden border border-[#2A2D36] hover:border-[#FACC15]/50 shadow-cafe hover:shadow-cafe-hover transition-all duration-300 flex flex-col group hover:-translate-y-1.5"
               >
                 {/* Image Showcase */}
-                <div className="relative w-full aspect-[4/3] bg-[#0F1014] overflow-hidden">
+                <div className="relative w-full aspect-[4/3] bg-[#0F1014] overflow-hidden img-fx-shine">
                   <Image
                     src={item.image}
                     alt={item.name}
                     fill
-                    className="object-cover group-hover:scale-108 transition-transform duration-600"
+                    className="object-cover img-fx-kenburns group-hover:scale-110 group-hover:brightness-105 transition-all duration-700"
                   />
                   {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
 
                   {/* Golden Yellow Discount Badge */}
                   <div className="absolute top-3 right-3 bg-[#FACC15] text-[#09090B] text-[10px] font-black px-3 py-1 rounded-full shadow-md tracking-wider uppercase">

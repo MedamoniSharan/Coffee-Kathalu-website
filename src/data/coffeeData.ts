@@ -8,14 +8,15 @@ export interface MenuItem {
   name: string;
   category:
     | 'hot-tea'
+    | 'hot-milk'
     | 'coffee'
     | 'herbal-tea'
-    | 'biryani'
-    | 'starters'
-    | 'fried-rice-noodles'
+    | 'snacks'
     | 'puffs-rolls'
     | 'sandwiches-maggi'
-    | 'snacks-panipuri'
+    | 'starters'
+    | 'fried-rice-noodles'
+    | 'biryani'
     | 'shakes-juices';
   categoryLabel: string;
   price: number;
@@ -78,15 +79,16 @@ export const CAFE_INFO = {
     linkedin: 'https://linkedin.com',
   },
   services: [
-    { id: 'hot-tea', label: 'Hot Tea & Milk', desc: 'Dum Tea, Kadak Chai, Allam & Bellam Teas' },
+    { id: 'hot-tea', label: 'Hot Tea', desc: 'Dum Tea, Kadak Chai, Allam & Bellam Teas' },
+    { id: 'hot-milk', label: 'Hot Milk & Malt', desc: 'Hot Milk, Miryala Milk, Boost & Horlicks' },
     { id: 'coffee', label: 'Coffee', desc: 'Filter Coffee, Bellam, Cappuccino & Mocha' },
-    { id: 'herbal-tea', label: 'Special Herbal Teas', desc: 'A floral & wellness-inspired selection' },
-    { id: 'biryani', label: 'Biryani', desc: 'Chicken Dum, 65 & Paneer Biryani' },
+    { id: 'herbal-tea', label: 'Special Herbal Teas', desc: 'Amog, Amora & floral wellness infusions' },
+    { id: 'snacks', label: 'Snacks & Chaat', desc: 'Pani Puri, Samosa, Gaare, Cutlet & Fries' },
+    { id: 'puffs-rolls', label: 'Puffs & Rolls', desc: 'Flaky Bakery Puffs & Grilled Kathi Rolls' },
+    { id: 'sandwiches-maggi', label: 'Sandwiches & Maggi', desc: 'Cheese Sandwiches, Maggi & Omelettes' },
     { id: 'starters', label: 'Crispy Chicken & Manchuria', desc: 'Wings, Popcorn, Pakodi, Chicken 65' },
     { id: 'fried-rice-noodles', label: 'Fried Rice & Noodles', desc: 'Basmati Fried Rice & Hakka Noodles' },
-    { id: 'puffs-rolls', label: 'Puffs, Samosa & Rolls', desc: 'Puffs, Samosa, Gaare & Kathi Rolls' },
-    { id: 'sandwiches-maggi', label: 'Sandwiches & Maggi', desc: 'Cheese Sandwiches, Maggi & Omelettes' },
-    { id: 'snacks-panipuri', label: 'Snacks & Pani Puri', desc: 'Crispy Pani Puri, Cutlets & Fries' },
+    { id: 'biryani', label: 'Biryani', desc: 'Chicken Dum, 65 & Paneer Biryani' },
     { id: 'shakes-juices', label: 'Shakes & Juices', desc: 'Thick Milkshakes & Real Fruit Juices' },
   ],
 };
@@ -116,7 +118,7 @@ export const SPECIAL_OFFERS: MenuItem[] = [
     id: 'offer-2',
     name: 'Kadak Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 25,
     originalPrice: 35,
     discountBadge: 'DAILY SPECIAL',
@@ -160,12 +162,12 @@ export const SPECIAL_OFFERS: MenuItem[] = [
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
-  // 1. HOT TEA – COFFEE & MILK (From Official Menu PDF)
+  // 1. HOT TEA (From Official Menu PDF)
   {
     id: 'tea-1',
     name: 'Dum Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 10,
     rating: 5.0,
     reviewCount: 980,
@@ -176,20 +178,19 @@ export const MENU_ITEMS: MenuItem[] = [
   },
   {
     id: 'tea-2',
-    name: 'Special / Allam / Black / Lemon Tea / Milk',
+    name: 'Special / Allam / Black / Lemon Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 20,
     priceOptions: [
       { label: 'Special Tea', price: 20 },
       { label: 'Allam Tea', price: 20 },
       { label: 'Black Tea', price: 20 },
       { label: 'Lemon Tea', price: 20 },
-      { label: 'Hot Milk', price: 20 },
     ],
     rating: 4.9,
     reviewCount: 640,
-    description: 'Choose your daily comfort brew from Special Chai, fresh Allam ginger tea, Black tea, Lemon tea, or steamed Milk.',
+    description: 'Choose your daily comfort brew from Special Chai, fresh Allam ginger tea, Black tea, or zesty Lemon tea.',
     tastingNotes: ['Fresh Brew', 'Custom Choice', 'Daily Classic'],
     image: '/menu/images/special.jpg',
     isPopular: true,
@@ -198,7 +199,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-3',
     name: 'Bellam / Miryalu / Masala / Shonti / Thati Bellam / Badam Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 25,
     priceOptions: [
       { label: 'Bellam Tea', price: 25 },
@@ -219,7 +220,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-4',
     name: 'Kadak Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 25,
     rating: 5.0,
     reviewCount: 720,
@@ -232,7 +233,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-5',
     name: 'Allam-Bellam Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 25,
     rating: 4.9,
     reviewCount: 410,
@@ -244,7 +245,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-6',
     name: 'Allam-Bellam-Miryalu Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 35,
     rating: 4.9,
     reviewCount: 290,
@@ -256,7 +257,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-7',
     name: 'Ilachi Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 25,
     rating: 4.9,
     reviewCount: 380,
@@ -268,7 +269,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-8',
     name: 'Bellam Ilachi Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 30,
     rating: 4.8,
     reviewCount: 240,
@@ -280,7 +281,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-9',
     name: 'Allam-Bellam-Ilachi Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 35,
     rating: 4.9,
     reviewCount: 310,
@@ -292,7 +293,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-10',
     name: 'Murukulu Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 30,
     rating: 4.8,
     reviewCount: 350,
@@ -304,7 +305,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-11',
     name: 'Ginger Lemon Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 25,
     rating: 4.9,
     reviewCount: 280,
@@ -316,7 +317,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-12',
     name: 'Ginger Green Tea',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 25,
     rating: 4.8,
     reviewCount: 220,
@@ -328,7 +329,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'tea-13',
     name: 'Detox',
     category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    categoryLabel: 'Hot Tea',
     price: 25,
     rating: 4.9,
     reviewCount: 260,
@@ -336,11 +337,26 @@ export const MENU_ITEMS: MenuItem[] = [
     tastingNotes: ['Herbal Cleanse', 'Light Citrus', 'Refreshing'],
     image: '/menu/images/detox.jpg',
   },
+
+  // 1B. HOT MILK & MALT DRINKS (Divided into Dedicated Hot Milk Section)
+  {
+    id: 'milk-1',
+    name: 'Hot Milk',
+    category: 'hot-milk',
+    categoryLabel: 'Hot Milk & Malt',
+    price: 20,
+    rating: 4.9,
+    reviewCount: 310,
+    description: 'Steaming pure farm milk served thick and creamy with light natural sweetness.',
+    tastingNotes: ['Steamed Fresh Milk', 'Velvety Cream', 'Warm Comfort'],
+    image: '/menu/images/miryala-milk.webp',
+    isPopular: true,
+  },
   {
     id: 'tea-14',
     name: 'Miryala Milk',
-    category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    category: 'hot-milk',
+    categoryLabel: 'Hot Milk & Malt',
     price: 25,
     rating: 4.8,
     reviewCount: 195,
@@ -351,20 +367,21 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'tea-15',
     name: 'Shonti-Miryala Milk',
-    category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    category: 'hot-milk',
+    categoryLabel: 'Hot Milk & Malt',
     price: 30,
     rating: 4.9,
     reviewCount: 215,
     description: 'Ayurvedic comfort milk brewed with dried ginger root (shonti) and black pepper.',
     tastingNotes: ['Dry Ginger', 'Pepper Spice', 'Comforting'],
     image: '/menu/images/shonti-miryala-milk.jpg',
+    isPopular: true,
   },
   {
     id: 'tea-16',
     name: 'Boost',
-    category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    category: 'hot-milk',
+    categoryLabel: 'Hot Milk & Malt',
     price: 25,
     rating: 4.8,
     reviewCount: 240,
@@ -375,8 +392,8 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'tea-17',
     name: 'Horlicks',
-    category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    category: 'hot-milk',
+    categoryLabel: 'Hot Milk & Malt',
     price: 25,
     rating: 4.8,
     reviewCount: 230,
@@ -387,8 +404,8 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'tea-18',
     name: 'Boost Coffee / Horlicks Coffee',
-    category: 'hot-tea',
-    categoryLabel: 'Hot Tea & Milk',
+    category: 'hot-milk',
+    categoryLabel: 'Hot Milk & Malt',
     price: 30,
     priceOptions: [
       { label: 'Boost Coffee', price: 30 },
@@ -399,6 +416,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description: 'Rich coffee decoction blended with chocolate Boost or malted Horlicks for a dual flavor kick.',
     tastingNotes: ['Coffee Kick', 'Malt Sweetness', 'Frothy Crown'],
     image: '/menu/images/boost.jpg',
+    isPopular: true,
   },
 
   // 2. COFFEE (From Official Menu PDF)
@@ -629,12 +647,12 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/menu/images/globe-amarnath-flower-tea.jpg',
   },
 
-  // 4. PUFFS, SAMOSA, GAARE & ROLLS (From Official Menu PDF)
+  // 4. PUFFS & ROLLS (From Official Menu PDF)
   {
     id: 'puf-1',
     name: 'Curry Puff',
     category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
+    categoryLabel: 'Puffs & Rolls',
     price: 20,
     rating: 4.9,
     reviewCount: 450,
@@ -647,7 +665,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'puf-2',
     name: 'Double Egg Puff',
     category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
+    categoryLabel: 'Puffs & Rolls',
     price: 25,
     rating: 4.9,
     reviewCount: 390,
@@ -660,7 +678,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'puf-3',
     name: 'Chicken Puff',
     category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
+    categoryLabel: 'Puffs & Rolls',
     price: 30,
     rating: 5.0,
     reviewCount: 520,
@@ -673,7 +691,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'puf-4',
     name: 'Paneer Puff',
     category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
+    categoryLabel: 'Puffs & Rolls',
     price: 25,
     rating: 4.8,
     reviewCount: 310,
@@ -685,7 +703,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'puf-5',
     name: 'Single Egg Puff',
     category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
+    categoryLabel: 'Puffs & Rolls',
     price: 20,
     rating: 4.8,
     reviewCount: 340,
@@ -694,36 +712,10 @@ export const MENU_ITEMS: MenuItem[] = [
     image: '/menu/snacks/egg-puff-recipe.jpg',
   },
   {
-    id: 'puf-6',
-    name: 'Samosa (4)',
-    category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
-    price: 25,
-    rating: 5.0,
-    reviewCount: 680,
-    description: 'Four bite-sized crispy triangular samosas filled with savory spiced potatoes and peas.',
-    tastingNotes: ['Crispy Crust', 'Cumin Potato', 'Green Chutney'],
-    image: '/menu/snacks/samosa.jpeg',
-    isPopular: true,
-  },
-  {
-    id: 'puf-7',
-    name: 'Gaare (4)',
-    category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
-    price: 30,
-    rating: 4.9,
-    reviewCount: 340,
-    description: 'Four authentic golden South Indian crispy urad dal gaare (medu vada) with coconut ginger chutney.',
-    tastingNotes: ['Crispy Golden Crust', 'Fluffy Center', 'Fresh Chutney'],
-    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=90',
-    isPopular: true,
-  },
-  {
     id: 'rol-1',
     name: 'Veg Roll',
     category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
+    categoryLabel: 'Puffs & Rolls',
     price: 60,
     rating: 4.8,
     reviewCount: 260,
@@ -735,7 +727,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'rol-2',
     name: 'Egg Roll',
     category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
+    categoryLabel: 'Puffs & Rolls',
     price: 80,
     rating: 4.9,
     reviewCount: 380,
@@ -748,7 +740,7 @@ export const MENU_ITEMS: MenuItem[] = [
     id: 'rol-3',
     name: 'Chicken Roll',
     category: 'puffs-rolls',
-    categoryLabel: 'Puffs, Samosa & Rolls',
+    categoryLabel: 'Puffs & Rolls',
     price: 100,
     rating: 5.0,
     reviewCount: 490,
@@ -1263,12 +1255,38 @@ export const MENU_ITEMS: MenuItem[] = [
     isPopular: true,
   },
 
-  // 9. SNACKS, PANI PURI & CUTLET
+  // 9. SNACKS & CHAAT (Samosa, Gaare, Pani Puri, Cutlet & Fries)
+  {
+    id: 'puf-6',
+    name: 'Samosa (4)',
+    category: 'snacks',
+    categoryLabel: 'Snacks & Chaat',
+    price: 25,
+    rating: 5.0,
+    reviewCount: 680,
+    description: 'Four bite-sized crispy triangular samosas filled with savory spiced potatoes and peas.',
+    tastingNotes: ['Crispy Crust', 'Cumin Potato', 'Green Chutney'],
+    image: '/menu/snacks/samosa.jpeg',
+    isPopular: true,
+  },
+  {
+    id: 'puf-7',
+    name: 'Gaare (4)',
+    category: 'snacks',
+    categoryLabel: 'Snacks & Chaat',
+    price: 30,
+    rating: 4.9,
+    reviewCount: 340,
+    description: 'Four authentic golden South Indian crispy urad dal gaare (medu vada) with coconut ginger chutney.',
+    tastingNotes: ['Crispy Golden Crust', 'Fluffy Center', 'Fresh Chutney'],
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1200&q=90',
+    isPopular: true,
+  },
   {
     id: 'sn-1',
     name: 'Pani Puri',
-    category: 'snacks-panipuri',
-    categoryLabel: 'Snacks & Pani Puri',
+    category: 'snacks',
+    categoryLabel: 'Snacks & Chaat',
     price: 20,
     priceOptions: [
       { label: '8 Pieces', price: 20 },
@@ -1284,8 +1302,8 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'sn-2',
     name: 'Cutlet',
-    category: 'snacks-panipuri',
-    categoryLabel: 'Snacks & Pani Puri',
+    category: 'snacks',
+    categoryLabel: 'Snacks & Chaat',
     price: 30,
     priceOptions: [
       { label: 'Single', price: 30 },
@@ -1300,8 +1318,8 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'sn-3',
     name: 'French Fries',
-    category: 'snacks-panipuri',
-    categoryLabel: 'Snacks & Pani Puri',
+    category: 'snacks',
+    categoryLabel: 'Snacks & Chaat',
     price: 60,
     rating: 4.8,
     reviewCount: 460,
@@ -1312,8 +1330,8 @@ export const MENU_ITEMS: MenuItem[] = [
   {
     id: 'sn-4',
     name: 'Masala Fries',
-    category: 'snacks-panipuri',
-    categoryLabel: 'Snacks & Pani Puri',
+    category: 'snacks',
+    categoryLabel: 'Snacks & Chaat',
     price: 80,
     rating: 4.9,
     reviewCount: 510,

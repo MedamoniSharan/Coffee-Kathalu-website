@@ -18,75 +18,76 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative pt-24 sm:pt-32 pb-16 sm:pb-24 md:pt-36 md:pb-28 overflow-hidden bg-gradient-to-b from-[#09090B] via-[#121318] to-[#0E0F13]"
+      className="relative pt-[76px] sm:pt-[86px] pb-16 sm:pb-24 md:pb-28 overflow-hidden bg-gradient-to-b from-[#09090B] via-[#121318] to-[#0E0F13]"
     >
       {/* Premium Golden Yellow & Charcoal Ambient Glows */}
       <div className="absolute top-12 left-1/4 w-[420px] h-[420px] bg-[#FACC15]/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-[#52525B]/15 rounded-full blur-[150px] pointer-events-none" />
 
-      {/* Subtle Coffee Bean Pattern */}
+      {/* Luxury Diagonal Espresso & Gold Lattice Pattern */}
       <div
-        className="absolute inset-0 opacity-[0.04] pointer-events-none select-none bg-repeat"
+        className="absolute inset-0 opacity-[0.06] pointer-events-none select-none bg-repeat"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 15c-5 0-9 4-9 9 0 7 9 16 9 16s9-9 9-16c0-5-4-9-9-9zm0 14c-1.5 0-2.5-3-2.5-5s1-3 2.5-3 2.5 1 2.5 3-1 5-2.5 5z' fill='%23FACC15' fill-rule='evenodd'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FACC15' stroke-width='0.75'%3E%3Cpath d='M0 40 Q20 20 40 40 T80 40'/%3E%3Cpath d='M0 0 Q20 20 40 0 T80 0'/%3E%3Cpath d='M0 80 Q20 60 40 80 T80 80'/%3E%3Ccircle cx='40' cy='40' r='2' fill='%23FACC15'/%3E%3C/g%3E%3C/svg%3E")`,
         }}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Official Coffee Kathalu Master Banner over Vibrant Yellow & White Coffee Image Background */}
-        <div className="relative mb-8 sm:mb-10 rounded-2xl sm:rounded-3xl overflow-hidden py-7 px-3 sm:py-11 sm:px-10 border-2 border-[#FACC15]/70 shadow-[0_24px_70px_-14px_rgba(250,204,21,0.35)] max-w-6xl mx-auto group transition-all duration-300">
-          {/* Yellow & Creamy White Steaming Latte Cups Coffee Background */}
-          <Image
-            src="/coffee-banner-yellow-white.jpg"
-            alt="Coffee Kathalu Golden Yellow and Creamy White Coffee Backdrop"
-            fill
-            className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
-            priority
-          />
+      {/* Full-Bleed Edge-to-Edge Square Banner — Zero Left/Right Space */}
+      <div className="relative z-10 w-full mb-8 sm:mb-12 rounded-none overflow-hidden py-7 px-0 sm:py-11 sm:px-6 border-y-2 border-x-0 border-[#FACC15]/80 shadow-[0_24px_70px_-14px_rgba(250,204,21,0.32)] group img-fx-shine">
+        {/* New Seamless Golden Yellow & Creamy White Coffee Pattern Image */}
+        <Image
+          src="/coffee-banner-pattern.jpg"
+          alt="Coffee Kathalu Golden Yellow and Creamy White Coffee Pattern Backdrop"
+          fill
+          className="object-cover object-center img-fx-kenburns group-hover:scale-108 transition-transform duration-700"
+          priority
+        />
 
-          {/* Subtle center contrast vignette */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-white/10 to-black/10 pointer-events-none" />
+        {/* Subtle luminous depth vignette */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/15 pointer-events-none" />
 
-          {/* Centered Brand Crest Plaque (Black Signboard over Yellow/White Coffee Background) */}
-          <div className="relative z-10 mx-auto max-w-[335px] sm:max-w-4xl rounded-2xl bg-[#09090B]/95 backdrop-blur-md p-3 sm:p-4 border border-[#FACC15]/60 shadow-2xl">
-            {/* Mobile: Large stacked English & Telugu brand marks */}
-            <div className="sm:hidden flex flex-col items-center gap-2 py-0.5">
-              <div className="relative w-full max-w-[300px] aspect-[350/138]">
-                <Image
-                  src={CAFE_INFO.logoEnglish}
-                  alt="Coffee Kathalu Cafe Logo"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-              <div className="w-4/5 h-[1px] bg-white/15" />
-              <div className="relative w-full max-w-[230px] aspect-[290/138]">
-                <Image
-                  src={CAFE_INFO.logoTelugu}
-                  alt="కాఫీ కథలు కేఫ్ లోగో"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-              <p className="text-[10px] font-bold tracking-[0.12em] text-[#FACC15] uppercase text-center pt-1">
-                COFFEE | TEA | SNACKS | MILKSHAKES | JUICES | FAST FOOD | BIRYANI
-              </p>
-            </div>
-
-            {/* Tablet & Desktop: Full-Width Large Master Banner */}
-            <div className="hidden sm:block relative w-full aspect-[1024/163]">
+        {/* Square-Edged Full-Width Brand Crest Plaque */}
+        <div className="relative z-10 w-full sm:max-w-4xl mx-auto rounded-none bg-[#09090B]/95 backdrop-blur-md py-3.5 px-3 sm:p-5 border-y sm:border border-[#FACC15]/70 shadow-2xl">
+          {/* Mobile: Stacked English & Telugu brand marks spanning full width */}
+          <div className="sm:hidden flex flex-col items-center gap-2 py-0.5">
+            <div className="relative w-full max-w-[330px] aspect-[350/138]">
               <Image
-                src={CAFE_INFO.logoBanner}
-                alt="Coffee Kathalu Official Logo Banner"
+                src={CAFE_INFO.logoEnglish}
+                alt="Coffee Kathalu Cafe Logo"
                 fill
                 className="object-contain"
                 priority
               />
             </div>
+            <div className="w-full h-[1px] bg-white/15" />
+            <div className="relative w-full max-w-[240px] aspect-[290/138]">
+              <Image
+                src={CAFE_INFO.logoTelugu}
+                alt="కాఫీ కథలు కేఫ్ లోగో"
+                fill
+                className="object-contain"
+                priority
+              />
+            </div>
+            <p className="text-[10px] font-bold tracking-[0.12em] text-[#FACC15] uppercase text-center pt-1">
+              COFFEE | TEA | HOT MILK | SNACKS | MILKSHAKES | FAST FOOD | BIRYANI
+            </p>
+          </div>
+
+          {/* Tablet & Desktop: Full-Width Large Master Banner */}
+          <div className="hidden sm:block relative w-full aspect-[1024/163]">
+            <Image
+              src={CAFE_INFO.logoBanner}
+              alt="Coffee Kathalu Official Logo Banner"
+              fill
+              className="object-contain"
+              priority
+            />
           </div>
         </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Full-Width Single-Line Big Hero Headline — Uniform Font & One Line */}
         <div className="text-center mb-8 sm:mb-12">
@@ -127,7 +128,7 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
 
             {/* Services Filter Chips */}
             <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-7">
-              {['Coffee', 'Tea', 'Snacks', 'Milkshakes', 'Juices', 'Fast Food', 'Biryani'].map((srv) => (
+              {['Hot Tea', 'Hot Milk', 'Coffee', 'Herbal Teas', 'Snacks', 'Puffs & Rolls', 'Fast Food', 'Biryani', 'Shakes'].map((srv) => (
                 <a
                   key={srv}
                   href="#menu"
@@ -246,7 +247,7 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
               <div className="absolute inset-0 rounded-full border border-[#FACC15]/25 bg-gradient-to-tr from-[#16181E] to-[#232630] shadow-inner" />
 
               {/* Main Visual Display */}
-              <div className="relative z-20 w-[88%] h-[88%] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-[#2A2D36] group bg-black">
+              <div className="relative z-20 w-[88%] h-[88%] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 border-[#2A2D36] group bg-black img-fx-shine">
                 {activeVisual === 'intro' ? (
                   <video
                     src="/intro-video.mp4"
@@ -266,7 +267,7 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
                     }
                     fill
                     priority
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="object-cover img-fx-kenburns group-hover:scale-110 group-hover:brightness-105 transition-all duration-700"
                   />
                 )}
 

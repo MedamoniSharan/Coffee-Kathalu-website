@@ -31,7 +31,7 @@ export default function TestimonialsSection() {
               className="bg-[#181A20] rounded-3xl p-6 sm:p-8 border border-[#2A2D36] hover:border-[#FACC15]/45 shadow-cafe hover:shadow-cafe-hover transition-all duration-300 flex flex-col items-center text-center relative group hover:-translate-y-1.5"
             >
               {/* Customer Avatar Circle */}
-              <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-[#FACC15] shadow-md mb-4 bg-[#09090B]">
+              <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-[#FACC15] shadow-md mb-4 bg-[#09090B] img-fx-shine group-hover:scale-110 transition-transform duration-500">
                 <Image
                   src={t.avatar}
                   alt={t.name}

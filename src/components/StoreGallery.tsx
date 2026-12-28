@@ -31,13 +31,13 @@ export default function StoreGallery() {
             <div
               key={img.id}
               onClick={() => setSelectedImage(img.url)}
-              className="group relative h-72 rounded-3xl overflow-hidden cursor-pointer shadow-cafe hover:shadow-cafe-hover border border-[#2A2D36] hover:border-[#FACC15]/50 transition-all duration-300 bg-[#16181E]"
+              className="group relative h-72 rounded-3xl overflow-hidden cursor-pointer shadow-cafe hover:shadow-cafe-hover border border-[#2A2D36] hover:border-[#FACC15]/55 transition-all duration-300 bg-[#16181E] img-fx-shine"
             >
               <Image
                 src={img.url}
                 alt={img.title}
                 fill
-                className="object-cover group-hover:scale-108 transition-transform duration-700"
+                className="object-cover img-fx-kenburns group-hover:scale-110 group-hover:brightness-105 transition-all duration-700"
               />
 
               {/* Gradient Overlay */}
