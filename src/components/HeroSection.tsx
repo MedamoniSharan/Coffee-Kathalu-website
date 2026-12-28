@@ -32,22 +32,9 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
         }}
       />
 
-      {/* Full-Bleed Edge-to-Edge Square Banner — Zero Left/Right Space */}
-      <div className="relative z-10 w-full mb-8 sm:mb-12 rounded-none overflow-hidden py-7 px-0 sm:py-11 sm:px-6 border-y-2 border-x-0 border-[#FACC15]/80 shadow-[0_24px_70px_-14px_rgba(250,204,21,0.32)] group img-fx-shine">
-        {/* New Seamless Golden Yellow & Creamy White Coffee Pattern Image */}
-        <Image
-          src="/coffee-banner-pattern.jpg"
-          alt="Coffee Kathalu Golden Yellow and Creamy White Coffee Pattern Backdrop"
-          fill
-          className="object-cover object-center img-fx-kenburns group-hover:scale-108 transition-transform duration-700"
-          priority
-        />
-
-        {/* Subtle luminous depth vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/15 pointer-events-none" />
-
-        {/* Square-Edged Full-Width Brand Crest Plaque */}
-        <div className="relative z-10 w-full sm:max-w-4xl mx-auto rounded-none bg-[#09090B]/95 backdrop-blur-md py-3.5 px-3 sm:p-5 border-y sm:border border-[#FACC15]/70 shadow-2xl">
+      {/* Full-Bleed Edge-to-Edge Square Brand Banner — Zero Left/Right Space, Clean Obsidian Black */}
+      <div className="relative z-10 w-full mb-8 sm:mb-12 rounded-none overflow-hidden bg-[#09090B] py-4 px-3 sm:py-6 sm:px-8 border-y border-x-0 border-[#FACC15]/40 shadow-2xl img-fx-shine">
+        <div className="relative z-10 w-full max-w-5xl mx-auto">
           {/* Mobile: Stacked English & Telugu brand marks spanning full width */}
           <div className="sm:hidden flex flex-col items-center gap-2 py-0.5">
             <div className="relative w-full max-w-[330px] aspect-[350/138]">
@@ -55,7 +42,7 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
                 src={CAFE_INFO.logoEnglish}
                 alt="Coffee Kathalu Cafe Logo"
                 fill
-                className="object-contain"
+                className="object-contain mix-blend-lighten"
                 priority
               />
             </div>
@@ -65,7 +52,7 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
                 src={CAFE_INFO.logoTelugu}
                 alt="కాఫీ కథలు కేఫ్ లోగో"
                 fill
-                className="object-contain"
+                className="object-contain mix-blend-lighten"
                 priority
               />
             </div>
@@ -80,7 +67,7 @@ export default function HeroSection({ onReplayIntro }: HeroSectionProps) {
               src={CAFE_INFO.logoBanner}
               alt="Coffee Kathalu Official Logo Banner"
               fill
-              className="object-contain"
+              className="object-contain mix-blend-lighten"
               priority
             />
           </div>
